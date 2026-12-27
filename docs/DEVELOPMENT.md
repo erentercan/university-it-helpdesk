@@ -20,7 +20,7 @@ Open the local URL shown in the terminal. Visit `/health` for the smoke check.
 dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj
 ```
 
-## SQLite storage (REQ-01; under local verification)
+## SQLite storage and ticket UI (REQ-01)
 
 The app uses `Microsoft.Data.Sqlite`. By default it creates
 `src/HelpDesk.Web/data/helpdesk.db` at first ticket request.
@@ -32,11 +32,11 @@ temporary file via `HelpDesk:DatabasePath`.
 
 - `POST /tickets`: create a ticket. JSON fields are `title`, `description`, and `category`. The initial status is `Open`.
 - `GET /tickets/{guid}`: retrieve a saved ticket by ID; unknown IDs return 404.
-- Missing/blank titles return HTTP 400.
+- Missing/blank titles or descriptions and unknown categories return HTTP 400.\n- Allowed categories: Network, Hardware, Software, Account.\n- `GET /CreateTicket`: display the HTML form. `POST /CreateTicket`: save the ticket and redirect to a confirmation with the ID.
 
 The database contains **synthetic test tickets only**. Do not enter real
 personal data. Requester identities and role authorization are not yet
-implemented, and other validation rules are still pending their own tests.
+implemented, and role authorization remain out of scope for this feature.
 
 ## Team workflow (Kanban)
 
@@ -52,8 +52,11 @@ implemented, and other validation rules are still pending their own tests.
 
 ## Status
 
-Ticket creation, title validation, and SQLite read/write code are present
-on the feature branch. SQLite integration tests must still be executed
-successfully in the student's environment before this branch is reviewed
-and merged. The remaining MVP features, role authorization, deployment and
-recovery evidence are not implemented yet.
+Ticket creation, validation and SQLite read/write code have passed seven
+automated tests in the developer's Windows environment. The Razor Pages
+form and form submission tests were added subsequently and are awaiting
+local verification. A peer-reviewed pull request and passing CI are
+required before merging.
+
+The remaining MVP features, role authorization, deployment and recovery
+evidence are not implemented yet.
