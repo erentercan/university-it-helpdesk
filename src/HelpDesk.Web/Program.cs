@@ -1,4 +1,3 @@
-
 using System.Collections.Concurrent;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,11 +12,17 @@ app.MapRazorPages();
 app.MapGet("/health", () =>
     Results.Ok(new { status = "ok" }));
 
-// Temporary in-memory storage for the first TDD cycle.
+// Temporary in-memory storage for this TDD cycle.
+// SQLite persistence will be added after a separate failing test.
 var tickets = new ConcurrentDictionary<Guid, Ticket>();
 
 app.MapPost("/tickets", (CreateTicketRequest request) =>
 {
+    if (string.IsNullOrWhiteSpace(request.Title))
+    {
+        return (IResult)Results.BadRequest(new { error = "Title is required." });
+    }
+
     var ticket = new Ticket(
         Guid.NewGuid(),
         request.Title,
@@ -28,10 +33,7 @@ app.MapPost("/tickets", (CreateTicketRequest request) =>
 
     tickets[ticket.Id] = ticket;
 
-    return Results.Created(
-        $"/tickets/{ticket.Id}",
-        ticket
-    );
+    return Results.Created($"/tickets/{ticket.Id}", ticket);
 });
 
 app.Run();
