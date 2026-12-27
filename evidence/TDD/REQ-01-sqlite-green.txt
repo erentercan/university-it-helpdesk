@@ -1,0 +1,8 @@
+﻿  Geri y├╝klenecek projeler belirleniyor...
+  Geri y├╝kleme i├ğin t├╝m projeler g├╝ncel.
+  HelpDesk.Web -> C:\Users\Eren\university-it-helpdesk\src\HelpDesk.Web\bin\Debug\net10.0\HelpDesk.Web.dll
+  HelpDesk.Tests -> C:\Users\Eren\university-it-helpdesk\tests\HelpDesk.Tests\bin\Debug\net10.0\HelpDesk.Tests.dll
+C:\Users\Eren\university-it-helpdesk\tests\HelpDesk.Tests\bin\Debug\net10.0\HelpDesk.Tests.dll (.NETCoreApp,Version=v10.0) i├ğin test ├ğal─▒┼şt─▒rmas─▒
+Toplam 1 test dosyas─▒ belirtilen desenle e┼şle┼şti.
+
+Ba┼şar─▒l─▒!  - Ba┼şar─▒s─▒z:     0, Ba┼şar─▒l─▒:     4, Atlanan:     0, Toplam:     4, S├╝re: 244 ms - HelpDesk.Tests.dll (net10.0)
