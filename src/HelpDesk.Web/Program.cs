@@ -37,10 +37,21 @@ app.MapPost("/tickets", (CreateTicketRequest request, TicketRepository tickets) 
         return Results.BadRequest(new { error = "Title is required." });
     }
 
+    if (string.IsNullOrWhiteSpace(request.Description))
+    {
+        return Results.BadRequest(new { error = "Description is required." });
+    }
+
+    var allowedCategories = new[] { "Network", "Hardware", "Software", "Account" };
+    if (!allowedCategories.Contains(request.Category, StringComparer.Ordinal))
+    {
+        return Results.BadRequest(new { error = "Category must be Network, Hardware, Software, or Account." });
+    }
+
     var ticket = new Ticket(
         Guid.NewGuid(),
         request.Title.Trim(),
-        request.Description,
+        request.Description.Trim(),
         request.Category,
         "Open",
         DateTimeOffset.UtcNow,
