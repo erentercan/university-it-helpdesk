@@ -20,6 +20,24 @@ Open the local URL shown in the terminal. Visit `/health` for the smoke check.
 dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj
 ```
 
+## SQLite storage (REQ-01; under local verification)
+
+The app uses `Microsoft.Data.Sqlite`. By default it creates
+`src/HelpDesk.Web/data/helpdesk.db` at first ticket request.
+The directory's `.gitignore` prevents local database files from being committed.
+
+For a different location, set `HelpDesk__DatabasePath` to an absolute
+filename in the application environment. Integration tests use an isolated
+temporary file via `HelpDesk:DatabasePath`.
+
+- `POST /tickets`: create a ticket. JSON fields are `title`, `description`, and `category`. The initial status is `Open`.
+- `GET /tickets/{guid}`: retrieve a saved ticket by ID; unknown IDs return 404.
+- Missing/blank titles return HTTP 400.
+
+The database contains **synthetic test tickets only**. Do not enter real
+personal data. Requester identities and role authorization are not yet
+implemented, and other validation rules are still pending their own tests.
+
 ## Team workflow (Kanban)
 
 - Board columns: Backlog, Ready, In Progress, Review, Done.
@@ -34,4 +52,8 @@ dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj
 
 ## Status
 
-Initial scaffold only. Ticket features, the SQLite database, role authorization, deployment and recovery evidence are not implemented yet.
+Ticket creation, title validation, and SQLite read/write code are present
+on the feature branch. SQLite integration tests must still be executed
+successfully in the student's environment before this branch is reviewed
+and merged. The remaining MVP features, role authorization, deployment and
+recovery evidence are not implemented yet.
