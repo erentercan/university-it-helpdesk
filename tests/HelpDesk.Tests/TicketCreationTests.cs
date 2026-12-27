@@ -1,4 +1,3 @@
-
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -32,6 +31,24 @@ public class TicketCreationTests
 
         Assert.Equal(
             HttpStatusCode.Created,
+            response.StatusCode);
+    }
+
+    [Fact]
+    public async Task EmptyTitle_ReturnsBadRequest()
+    {
+        var ticket = new
+        {
+            Title = "",
+            Description = "Campus Wi-Fi is not working",
+            Category = "Network"
+        };
+
+        var response = await _client.PostAsJsonAsync(
+            "/tickets", ticket);
+
+        Assert.Equal(
+            HttpStatusCode.BadRequest,
             response.StatusCode);
     }
 }
