@@ -32,11 +32,12 @@ temporary file via `HelpDesk:DatabasePath`.
 
 - `POST /tickets`: create a ticket. JSON fields are `title`, `description`, and `category`. The initial status is `Open`.
 - `GET /tickets/{guid}`: retrieve a saved ticket by ID; unknown IDs return 404.
-- Missing/blank titles or descriptions and unknown categories return HTTP 400.\n- Allowed categories: Network, Hardware, Software, Account.\n- `GET /CreateTicket`: display the HTML form. `POST /CreateTicket`: save the ticket and redirect to a confirmation with the ID.
+- Missing/blank titles or descriptions and unknown categories return HTTP 400.
+- Allowed categories: Network, Hardware, Software, Account.
+- `GET /CreateTicket`: display the HTML form. `POST /CreateTicket`: save the ticket and redirect to a confirmation with the ID.
 
 The database contains **synthetic test tickets only**. Do not enter real
-personal data. Requester identities and role authorization are not yet
-implemented, and role authorization remain out of scope for this feature.
+personal data. Requester identities and role authorization are not yet implemented and remain out of scope for this feature.
 
 ## Team workflow (Kanban)
 
