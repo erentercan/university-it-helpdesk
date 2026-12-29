@@ -1,22 +1,17 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace HelpDesk.Tests;
 
-public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class HealthEndpointTests
 {
-    private readonly HttpClient _client;
-
-    public HealthEndpointTests(WebApplicationFactory<Program> factory)
-    {
-        _client = factory.CreateClient();
-    }
-
     [Fact]
     public async Task HealthEndpoint_ReturnsOkWithStatus()
     {
-        using var response = await _client.GetAsync("/health");
+        using var database = new TemporaryTicketDatabase();
+        using var factory = database.CreateFactory();
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync("/health");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
