@@ -91,6 +91,56 @@ public sealed class TicketRepository
         );
     }
 
+    public IReadOnlyList<Ticket> List(string? category = null, string? status = null)
+    {
+        using var connection = OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId
+            FROM Tickets
+            WHERE ($category IS NULL OR Category = $category)
+              AND ($status IS NULL OR Status = $status)
+            ORDER BY CreatedAtUtc DESC, Id DESC;
+            """;
+        command.Parameters.AddWithValue("$category", (object?)category ?? DBNull.Value);
+        command.Parameters.AddWithValue("$status", (object?)status ?? DBNull.Value);
+
+        using var reader = command.ExecuteReader();
+        var tickets = new List<Ticket>();
+        while (reader.Read())
+        {
+            tickets.Add(new Ticket(
+                Guid.Parse(reader.GetString(0)),
+                reader.GetString(1),
+                reader.GetString(2),
+                reader.GetString(3),
+                reader.GetString(4),
+                DateTimeOffset.Parse(
+                    reader.GetString(5),
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.RoundtripKind),
+                reader.IsDBNull(6) ? null : reader.GetString(6)));
+        }
+
+        return tickets;
+    }
+
+    public IReadOnlyDictionary<string, int> GetStatusCounts()
+    {
+        using var connection = OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT Status, COUNT(*) FROM Tickets GROUP BY Status;";
+        using var reader = command.ExecuteReader();
+        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        while (reader.Read())
+        {
+            counts[reader.GetString(0)] = reader.GetInt32(1);
+        }
+
+        return counts;
+    }
+
+
     private SqliteConnection OpenConnection()
     {
         var connection = new SqliteConnection(_connectionString);
