@@ -1,0 +1,93 @@
+Command: dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj --configuration Release --no-build --filter FullyQualifiedName~TicketListDashboardTests --verbosity minimal
+Git commit: a47fd06
+Exit code: 1
+Absolute checkout path redacted for privacy.
+
+Test run for [repo]\tests\HelpDesk.Tests\bin\Release\net10.0\HelpDesk.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.84]     HelpDesk.Tests.TicketListDashboardTests.TicketList_EmptyDatabaseDisplaysClearEmptyState [FAIL]
+[xUnit.net 00:00:01.01]     HelpDesk.Tests.TicketListDashboardTests.TicketList_NoMatchDisplaysClearEmptyState(url: "/Tickets?category=Hardware&status=Closed") [FAIL]
+[xUnit.net 00:00:01.10]     HelpDesk.Tests.TicketListDashboardTests.TicketList_NoMatchDisplaysClearEmptyState(url: "/Tickets?category=Network%27%20OR%201%3D1--") [FAIL]
+[xUnit.net 00:00:01.21]     HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(url: "/Tickets?category=Network&status=Closed", expected: "Network cable repair", excluded: "Router replacement") [FAIL]
+[xUnit.net 00:00:01.35]     HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(url: "/Tickets?category=Network", expected: "Router replacement", excluded: "Printer setup") [FAIL]
+[xUnit.net 00:00:01.47]     HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(url: "/Tickets?status=In%20Progress", expected: "Printer setup", excluded: "Router replacement") [FAIL]
+  Failed HelpDesk.Tests.TicketListDashboardTests.TicketList_EmptyDatabaseDisplaysClearEmptyState [520 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   MethodNotAllowed
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.TicketList_EmptyDatabaseDisplaysClearEmptyState() in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 77
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketListDashboardTests.TicketList_NoMatchDisplaysClearEmptyState(url: "/Tickets?category=Hardware&status=Closed") [161 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   MethodNotAllowed
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.TicketList_NoMatchDisplaysClearEmptyState(String url) in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 62
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketListDashboardTests.TicketList_NoMatchDisplaysClearEmptyState(url: "/Tickets?category=Network%27%20OR%201%3D1--") [93 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   MethodNotAllowed
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.TicketList_NoMatchDisplaysClearEmptyState(String url) in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 62
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(url: "/Tickets?category=Network&status=Closed", expected: "Network cable repair", excluded: "Router replacement") [111 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   MethodNotAllowed
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(String url, String expected, String excluded) in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 46
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(url: "/Tickets?category=Network", expected: "Router replacement", excluded: "Printer setup") [133 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   MethodNotAllowed
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(String url, String expected, String excluded) in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 46
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:01.54]     HelpDesk.Tests.TicketListDashboardTests.Dashboard_ReportsExactPersistedStatusCounts(seed: False, open: 0, inProgress: 0, resolved: 0, closed: 0) [FAIL]
+[xUnit.net 00:00:01.63]     HelpDesk.Tests.TicketListDashboardTests.Dashboard_ReportsExactPersistedStatusCounts(seed: True, open: 2, inProgress: 1, resolved: 1, closed: 1) [FAIL]
+[xUnit.net 00:00:01.73]     HelpDesk.Tests.TicketListDashboardTests.TicketList_ShowsStoredTicketsNewestFirstWithRequiredFields [FAIL]
+  Failed HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(url: "/Tickets?status=In%20Progress", expected: "Printer setup", excluded: "Router replacement") [117 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   MethodNotAllowed
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.TicketList_RespectsCategoryAndStatusFilters(String url, String expected, String excluded) in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 46
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketListDashboardTests.Dashboard_ReportsExactPersistedStatusCounts(seed: False, open: 0, inProgress: 0, resolved: 0, closed: 0) [69 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   NotFound
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.Dashboard_ReportsExactPersistedStatusCounts(Boolean seed, Int32 open, Int32 inProgress, Int32 resolved, Int32 closed) in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 91
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketListDashboardTests.Dashboard_ReportsExactPersistedStatusCounts(seed: True, open: 2, inProgress: 1, resolved: 1, closed: 1) [92 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   NotFound
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.Dashboard_ReportsExactPersistedStatusCounts(Boolean seed, Int32 open, Int32 inProgress, Int32 resolved, Int32 closed) in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 91
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketListDashboardTests.TicketList_ShowsStoredTicketsNewestFirstWithRequiredFields [96 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   MethodNotAllowed
+  Stack Trace:
+     at HelpDesk.Tests.TicketListDashboardTests.TicketList_ShowsStoredTicketsNewestFirstWithRequiredFields() in [repo]\tests\HelpDesk.Tests\TicketListDashboardTests.cs:line 19
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     9, Passed:     0, Skipped:     0, Total:     9, Duration: 1 s - HelpDesk.Tests.dll (net10.0)
