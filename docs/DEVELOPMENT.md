@@ -27,8 +27,12 @@ The app uses `Microsoft.Data.Sqlite`. By default it creates
 The directory's `.gitignore` prevents local database files from being committed.
 
 For a different location, set `HelpDesk__DatabasePath` to an absolute
-filename in the application environment. Integration tests use an isolated
-temporary file via `HelpDesk:DatabasePath`.
+filename in the application environment. Every integration test uses its own uniquely named temporary directory and
+SQLite file through the `TemporaryTicketDatabase` helper, which overrides
+`HelpDesk:DatabasePath`. Hosts and clients are disposed before the directory
+is deleted. The persistence test intentionally shares one temporary file
+across two hosts; the isolation regression test uses two separate files.
+Tests do not use or delete the developer's normal database.
 
 - `POST /tickets`: create a ticket. JSON fields are `title`, `description`, and `category`. The initial status is `Open`.
 - `GET /tickets/{guid}`: retrieve a saved ticket by ID; unknown IDs return 404.
@@ -53,11 +57,11 @@ personal data. Requester identities and role authorization are not yet implement
 
 ## Status
 
-Ticket creation, validation and SQLite read/write code have passed seven
-automated tests in the developer's Windows environment. The Razor Pages
-form and form submission tests were added subsequently and are awaiting
-local verification. A peer-reviewed pull request and passing CI are
-required before merging.
+Ticket creation, validation, SQLite persistence and the Razor Pages form
+passed nine automated tests in the developer's Windows environment before
+the test-isolation review fix. The updated suite adds an isolation and
+cleanup regression test (ten tests expected). The revised suite requires
+fresh local/CI verification and peer approval before merging.
 
 The remaining MVP features, role authorization, deployment and recovery
 evidence are not implemented yet.
