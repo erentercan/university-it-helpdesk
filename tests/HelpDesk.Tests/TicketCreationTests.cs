@@ -1,24 +1,18 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace HelpDesk.Tests;
 
 public class TicketCreationTests
-    : IClassFixture<WebApplicationFactory<Program>>
 {
-    private readonly HttpClient _client;
-
-    public TicketCreationTests(
-        WebApplicationFactory<Program> factory)
-    {
-        _client = factory.CreateClient();
-    }
-
     [Fact]
     public async Task ValidTicket_ReturnsCreated()
     {
+        using var database = new TemporaryTicketDatabase();
+        using var factory = database.CreateFactory();
+        using var client = factory.CreateClient();
+
         var ticket = new
         {
             Title = "Wi-Fi not working",
@@ -26,17 +20,22 @@ public class TicketCreationTests
             Category = "Network"
         };
 
-        var response = await _client.PostAsJsonAsync(
+        using var response = await client.PostAsJsonAsync(
             "/tickets", ticket);
 
         Assert.Equal(
             HttpStatusCode.Created,
             response.StatusCode);
+        Assert.True(File.Exists(database.DatabasePath));
     }
 
     [Fact]
     public async Task EmptyTitle_ReturnsBadRequest()
     {
+        using var database = new TemporaryTicketDatabase();
+        using var factory = database.CreateFactory();
+        using var client = factory.CreateClient();
+
         var ticket = new
         {
             Title = "",
@@ -44,7 +43,7 @@ public class TicketCreationTests
             Category = "Network"
         };
 
-        var response = await _client.PostAsJsonAsync(
+        using var response = await client.PostAsJsonAsync(
             "/tickets", ticket);
 
         Assert.Equal(
