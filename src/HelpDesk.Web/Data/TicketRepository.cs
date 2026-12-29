@@ -77,18 +77,7 @@ public sealed class TicketRepository
             return null;
         }
 
-        return new Ticket(
-            Guid.Parse(reader.GetString(0)),
-            reader.GetString(1),
-            reader.GetString(2),
-            reader.GetString(3),
-            reader.GetString(4),
-            DateTimeOffset.Parse(
-                reader.GetString(5),
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.RoundtripKind),
-            reader.IsDBNull(6) ? null : reader.GetString(6)
-        );
+        return ReadTicket(reader);
     }
 
     public IReadOnlyList<Ticket> List(string? category = null, string? status = null)
@@ -109,17 +98,7 @@ public sealed class TicketRepository
         var tickets = new List<Ticket>();
         while (reader.Read())
         {
-            tickets.Add(new Ticket(
-                Guid.Parse(reader.GetString(0)),
-                reader.GetString(1),
-                reader.GetString(2),
-                reader.GetString(3),
-                reader.GetString(4),
-                DateTimeOffset.Parse(
-                    reader.GetString(5),
-                    CultureInfo.InvariantCulture,
-                    DateTimeStyles.RoundtripKind),
-                reader.IsDBNull(6) ? null : reader.GetString(6)));
+            tickets.Add(ReadTicket(reader));
         }
 
         return tickets;
@@ -140,6 +119,17 @@ public sealed class TicketRepository
         return counts;
     }
 
+    private static Ticket ReadTicket(SqliteDataReader reader) => new(
+        Guid.Parse(reader.GetString(0)),
+        reader.GetString(1),
+        reader.GetString(2),
+        reader.GetString(3),
+        reader.GetString(4),
+        DateTimeOffset.Parse(
+            reader.GetString(5),
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.RoundtripKind),
+        reader.IsDBNull(6) ? null : reader.GetString(6));
 
     private SqliteConnection OpenConnection()
     {
