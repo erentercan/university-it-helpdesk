@@ -13,5 +13,6 @@ public record Ticket(
     string Category,
     string Status,
     DateTimeOffset CreatedAtUtc,
-    string? RequesterId
+    string? RequesterId,
+    string? AssigneeId = null
 );

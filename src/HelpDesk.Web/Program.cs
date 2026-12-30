@@ -22,7 +22,15 @@ builder.Services.AddSingleton<TicketRepository>(services =>
     return new TicketRepository(path);
 });
 
+builder.Services.AddSingleton<TicketWorkflow>();
 var app = builder.Build();
+
+// Local synthetic demo only. Never accept a role from the request.
+var demoRole = app.Environment.IsDevelopment() ? app.Configuration["HelpDesk:DemoRole"] : null;
+app.MapPut("/tickets/{id:guid}/assignment", (Guid id, WorkflowChange change, TicketWorkflow workflow) =>
+    Results.StatusCode((int)workflow.Assign(id, demoRole, change.Value)));
+app.MapPut("/tickets/{id:guid}/status", (Guid id, WorkflowChange change, TicketWorkflow workflow) =>
+    Results.StatusCode((int)workflow.Move(id, demoRole, change.Value)));
 
 app.UseStaticFiles();
 app.MapRazorPages();
