@@ -1,5 +1,6 @@
 using System.Net;
 using HelpDesk.Web.Data;
+using HelpDesk.Web.Models;
 using Microsoft.Data.Sqlite;
 using Xunit;
 
@@ -39,5 +40,41 @@ public sealed class AssignmentStorageTests
         Assert.Equal("In Progress", ticket.Status);
         Assert.Equal("tech-01", ticket.AssigneeId);
         Assert.Equal("student-01", ticket.RequesterId);
+    }
+
+    [Fact]
+    public void AssignmentAndStatusAreConsistentAcrossDetailListAndDashboardCounts()
+    {
+        using var db = new TemporaryTicketDatabase();
+        var id = Guid.NewGuid();
+        var repository = new TicketRepository(db.DatabasePath);
+        repository.Add(new Ticket(id, "Printer", "Offline", "Hardware", "Open",
+            DateTimeOffset.UtcNow, "student-01"));
+        var workflow = new TicketWorkflow(repository);
+
+        Assert.Null(Assert.Single(repository.List()).AssigneeId);
+        Assert.Equal(HttpStatusCode.NoContent, workflow.Assign(id, "Technician", "tech-01"));
+
+        void Check(string status)
+        {
+            var reopened = new TicketRepository(db.DatabasePath);
+            var detail = reopened.FindById(id);
+            Assert.NotNull(detail);
+            Assert.Equal("tech-01", detail.AssigneeId);
+            Assert.Equal(status, detail.Status);
+            Assert.Equal(detail, Assert.Single(reopened.List("Hardware", status)));
+            Assert.Empty(reopened.List("Network", status));
+            Assert.Equal(1, reopened.GetStatusCounts().GetValueOrDefault(status));
+            Assert.Single(reopened.GetStatusCounts());
+        }
+
+        Check("Open");
+        foreach (var status in new[] { "In Progress", "Resolved", "Closed" })
+        {
+            Assert.Equal(HttpStatusCode.NoContent, workflow.Move(id, "Technician", status));
+            Check(status);
+        }
+        Assert.Equal(HttpStatusCode.Conflict, workflow.Move(id, "Manager", "In Progress"));
+        Check("Closed");
     }
 }

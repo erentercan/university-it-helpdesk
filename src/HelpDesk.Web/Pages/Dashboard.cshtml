@@ -1,0 +1,35 @@
+@page
+@model HelpDesk.Web.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Ticket Dashboard";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - University IT Help Desk</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #172433; }
+        a { color: #1253a4; }
+        dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 1rem; }
+        dl div { border-radius: 8px; border: 1px solid #ccd3db; padding: 1rem; background: #f2f5f8; }
+        dt { font-weight: 600; }
+        dd { font-size: 2rem; font-weight: 700; margin: .3rem 0; }
+    </style>
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a> · <a href="/Tickets">Support tickets</a> · <a href="/CreateTicket">Create ticket</a>
+    </nav>
+    <h1>Ticket Dashboard</h1>
+    <p>Current ticket workload by status, from saved support requests.</p>
+    <dl>
+        <div><dt>Open</dt><dd id="count-open">@Model.Open</dd><a href="/Tickets?status=Open">View open tickets</a></div>
+        <div><dt>In Progress</dt><dd id="count-in-progress">@Model.InProgress</dd><a href="/Tickets?status=In%20Progress">View in-progress tickets</a></div>
+        <div><dt>Resolved</dt><dd id="count-resolved">@Model.Resolved</dd><a href="/Tickets?status=Resolved">View resolved tickets</a></div>
+        <div><dt>Closed</dt><dd id="count-closed">@Model.Closed</dd><a href="/Tickets?status=Closed">View closed tickets</a></div>
+    </dl>
+    <p>Prototype: use synthetic data only. Role-based access is pending.</p>
+</body>
+</html>
