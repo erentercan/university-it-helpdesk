@@ -1,0 +1,100 @@
+using System.Globalization;
+using HelpDesk.Web.Models;
+using Microsoft.Data.Sqlite;
+
+namespace HelpDesk.Web.Data;
+
+public sealed class TicketRepository
+{
+    private readonly string _connectionString;
+
+    public TicketRepository(string databasePath)
+    {
+        var fullPath = Path.GetFullPath(databasePath);
+        Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
+
+        _connectionString = new SqliteConnectionStringBuilder
+        {
+            DataSource = fullPath,
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Pooling = false
+        }.ToString();
+
+        using var connection = OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            CREATE TABLE IF NOT EXISTS Tickets (
+                Id TEXT PRIMARY KEY,
+                Title TEXT NOT NULL,
+                Description TEXT NOT NULL,
+                Category TEXT NOT NULL,
+                Status TEXT NOT NULL,
+                CreatedAtUtc TEXT NOT NULL,
+                RequesterId TEXT NULL
+            );
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    public void Add(Ticket ticket)
+    {
+        using var connection = OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            INSERT INTO Tickets
+                (Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId)
+            VALUES
+                ($id, $title, $description, $category, $status, $created, $requester);
+            """;
+
+        command.Parameters.AddWithValue("$id", ticket.Id.ToString("D"));
+        command.Parameters.AddWithValue("$title", ticket.Title);
+        command.Parameters.AddWithValue("$description", ticket.Description);
+        command.Parameters.AddWithValue("$category", ticket.Category);
+        command.Parameters.AddWithValue("$status", ticket.Status);
+        command.Parameters.AddWithValue(
+            "$created", ticket.CreatedAtUtc.ToString("O", CultureInfo.InvariantCulture));
+        command.Parameters.AddWithValue(
+            "$requester", (object?)ticket.RequesterId ?? DBNull.Value);
+
+        command.ExecuteNonQuery();
+    }
+
+    public Ticket? FindById(Guid id)
+    {
+        using var connection = OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId
+            FROM Tickets
+            WHERE Id = $id;
+            """;
+        command.Parameters.AddWithValue("$id", id.ToString("D"));
+
+        using var reader = command.ExecuteReader();
+        if (!reader.Read())
+        {
+            return null;
+        }
+
+        return new Ticket(
+            Guid.Parse(reader.GetString(0)),
+            reader.GetString(1),
+            reader.GetString(2),
+            reader.GetString(3),
+            reader.GetString(4),
+            DateTimeOffset.Parse(
+                reader.GetString(5),
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind),
+            reader.IsDBNull(6) ? null : reader.GetString(6)
+        );
+    }
+
+    private SqliteConnection OpenConnection()
+    {
+        var connection = new SqliteConnection(_connectionString);
+        connection.Open();
+        return connection;
+    }
+}

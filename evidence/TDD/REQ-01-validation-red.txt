@@ -1,0 +1,44 @@
+﻿  Geri y├╝klenecek projeler belirleniyor...
+  Geri y├╝kleme i├ğin t├╝m projeler g├╝ncel.
+  HelpDesk.Web -> C:\Users\Eren\university-it-helpdesk\src\HelpDesk.Web\bin\Debug\net10.0\HelpDesk.Web.dll
+  HelpDesk.Tests -> C:\Users\Eren\university-it-helpdesk\tests\HelpDesk.Tests\bin\Debug\net10.0\HelpDesk.Tests.dll
+C:\Users\Eren\university-it-helpdesk\tests\HelpDesk.Tests\bin\Debug\net10.0\HelpDesk.Tests.dll (.NETCoreApp,Version=v10.0) i├ğin test ├ğal─▒┼şt─▒rmas─▒
+Toplam 1 test dosyas─▒ belirtilen desenle e┼şle┼şti.
+dotnet : [xUnit.net 00:00:00.50]     HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadReques
+t(description: "Cannot connect to campus Wi-Fi", category: "Unknown") [FAIL]
+At line:1 char:1
++ dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj 2>&1 | Out-Fil ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...nknown") [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[xUnit.net 00:00:00.52]     HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(descrip
+tion: "", category: "Network") [FAIL]
+[xUnit.net 00:00:00.53]     HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(descrip
+tion: "   ", category: "Network") [FAIL]
+  Ba┼şar─▒s─▒z HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(description: "Cannot connect to campus Wi-Fi", category: "Unknown") [385 ms]
+  Hata ─░letisi:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Y─▒─ş─▒n ─░zleme:
+     at HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(String description, String category) in C:\Users\Eren\university-it-helpdesk\tests\HelpDesk.Tests\TicketValidationTests.cs:line 30
+--- End of stack trace from previous location ---
+  Ba┼şar─▒s─▒z HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(description: "", category: "Network") [18 ms]
+  Hata ─░letisi:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Y─▒─ş─▒n ─░zleme:
+     at HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(String description, String category) in C:\Users\Eren\university-it-helpdesk\tests\HelpDesk.Tests\TicketValidationTests.cs:line 30
+--- End of stack trace from previous location ---
+  Ba┼şar─▒s─▒z HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(description: "   ", category: "Network") [17 ms]
+  Hata ─░letisi:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Y─▒─ş─▒n ─░zleme:
+     at HelpDesk.Tests.TicketValidationTests.InvalidDescriptionOrCategory_ReturnsBadRequest(String description, String category) in C:\Users\Eren\university-it-helpdesk\tests\HelpDesk.Tests\TicketValidationTests.cs:line 30
+--- End of stack trace from previous location ---
+
+Ba┼şar─▒s─▒z! - Ba┼şar─▒s─▒z:     3, Ba┼şar─▒l─▒:     4, Atlanan:     0, Toplam:     7, S├╝re: 433 ms - HelpDesk.Tests.dll (net10.0)
