@@ -1,8 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace HelpDesk.Tests;
@@ -12,68 +10,46 @@ public class TicketPersistenceTests
     [Fact]
     public async Task CreatedTicket_CanBeReadFromAnotherApplicationInstance()
     {
-        var databasePath = Path.Combine(
-            Path.GetTempPath(),
-            $"helpdesk-{Guid.NewGuid():N}.db");
+        using var database = new TemporaryTicketDatabase();
+        Guid ticketId;
 
-        try
+        // The first application creates the ticket.
+        using (var firstFactory = database.CreateFactory())
+        using (var firstClient = firstFactory.CreateClient())
         {
-            Guid ticketId;
+            using var created = await firstClient.PostAsJsonAsync(
+                "/tickets",
+                new
+                {
+                    Title = "Wi-Fi not working",
+                    Description = "Cannot connect to campus Wi-Fi",
+                    Category = "Network"
+                });
 
-            // The first application creates the ticket.
-            using (var firstFactory = CreateFactory(databasePath))
-            using (var firstClient = firstFactory.CreateClient())
-            {
-                using var created = await firstClient.PostAsJsonAsync(
-                    "/tickets",
-                    new
-                    {
-                        Title = "Wi-Fi not working",
-                        Description = "Cannot connect to campus Wi-Fi",
-                        Category = "Network"
-                    });
+            Assert.Equal(HttpStatusCode.Created, created.StatusCode);
 
-                Assert.Equal(HttpStatusCode.Created, created.StatusCode);
-
-                using var json = JsonDocument.Parse(
-                    await created.Content.ReadAsStringAsync());
-                ticketId = json.RootElement.GetProperty("id").GetGuid();
-            }
-
-            // A new app instance must retrieve the same ticket from durable storage.
-            using (var secondFactory = CreateFactory(databasePath))
-            using (var secondClient = secondFactory.CreateClient())
-            {
-                using var retrieved = await secondClient.GetAsync(
-                    $"/tickets/{ticketId}");
-
-                Assert.Equal(HttpStatusCode.OK, retrieved.StatusCode);
-
-                using var json = JsonDocument.Parse(
-                    await retrieved.Content.ReadAsStringAsync());
-                Assert.Equal(
-                    "Wi-Fi not working",
-                    json.RootElement.GetProperty("title").GetString());
-                Assert.Equal(
-                    "Open",
-                    json.RootElement.GetProperty("status").GetString());
-            }
+            using var json = JsonDocument.Parse(
+                await created.Content.ReadAsStringAsync());
+            ticketId = json.RootElement.GetProperty("id").GetGuid();
         }
-        finally
+
+        // A new app instance must retrieve the same ticket from durable storage.
+        using (var secondFactory = database.CreateFactory())
+        using (var secondClient = secondFactory.CreateClient())
         {
-            // Best-effort cleanup of the temporary SQLite test database.
-            foreach (var path in new[]
-                     { databasePath, databasePath + "-wal", databasePath + "-shm" })
-            {
-                try { File.Delete(path); }
-                catch (IOException) { /* A pooled connection may still hold the file. */ }
-            }
-        }
-    }
+            using var retrieved = await secondClient.GetAsync(
+                $"/tickets/{ticketId}");
 
-    private static WebApplicationFactory<Program> CreateFactory(string databasePath)
-    {
-        return new WebApplicationFactory<Program>().WithWebHostBuilder(
-            webHost => webHost.UseSetting("HelpDesk:DatabasePath", databasePath));
+            Assert.Equal(HttpStatusCode.OK, retrieved.StatusCode);
+
+            using var json = JsonDocument.Parse(
+                await retrieved.Content.ReadAsStringAsync());
+            Assert.Equal(
+                "Wi-Fi not working",
+                json.RootElement.GetProperty("title").GetString());
+            Assert.Equal(
+                "Open",
+                json.RootElement.GetProperty("status").GetString());
+        }
     }
 }

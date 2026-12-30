@@ -1,6 +1,5 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace HelpDesk.Tests;
@@ -15,7 +14,8 @@ public class TicketValidationTests
         string description,
         string category)
     {
-        using var factory = new WebApplicationFactory<Program>();
+        using var database = new TemporaryTicketDatabase();
+        using var factory = database.CreateFactory();
         using var client = factory.CreateClient();
 
         using var response = await client.PostAsJsonAsync(
