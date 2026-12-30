@@ -43,6 +43,18 @@ Tests do not use or delete the developer's normal database.
 The database contains **synthetic test tickets only**. Do not enter real
 personal data. Requester identities and role authorization are not yet implemented and remain out of scope for this feature.
 
+## Ticket list and workload dashboard (issue #3)
+
+- `GET /Tickets`: displays ID, title, category, status and UTC creation date, ordered newest first (ID breaks equal timestamp ties).
+- Filter using the category and status selectors. Both filters apply together; blank selections mean all tickets. Unknown exact values match no tickets, rather than broadening the result.
+- `GET /Dashboard`: displays counts for Open, In Progress, Resolved and Closed, including zero for missing statuses. Each card links to the corresponding filtered list.
+- The list and dashboard read the same SQLite repository as ticket creation; no duplicate store is introduced. Queries use parameters.
+- This initial prototype intentionally uses synthetic records only. Authorization and requester-specific visibility are separate work (#4) and must be added before any real-user or production use. The dashboard is a prototype, not an administrator-only route yet.
+
+Tests use temporary SQLite databases and HTTP requests to the actual Razor Pages. The initial nine new cases failed before implementation; after implementation the full suite passed. See the `evidence/TDD/ticket-list-dashboard-*.txt` logs and commit history for the Red, Green and Refactor sequence.
+
+PR #5 has merged into `main`; PR #6 is now targeted at `main` and integrates the upstream test-isolation changes. Review and CI must pass before merging this feature.
+
 ## Team workflow (Kanban)
 
 - Board columns: Backlog, Ready, In Progress, Review, Done.

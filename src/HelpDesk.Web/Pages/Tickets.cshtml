@@ -1,0 +1,90 @@
+@page
+@model HelpDesk.Web.Pages.TicketsModel
+@{
+    ViewData["Title"] = "Support Tickets";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - University IT Help Desk</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #172433; }
+        a { color: #1253a4; }
+        .filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1.5rem 0; }
+        label { display: block; font-weight: 600; }
+        select, button { padding: .5rem; font: inherit; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        caption { text-align: left; margin-bottom: .5rem; }
+        th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #ccd3db; }
+        td:first-child { font-size: .82rem; overflow-wrap: anywhere; }
+        .notice { padding: 1rem; background: #f2f5f8; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a> · <a href="/CreateTicket">Create ticket</a> · <a href="/Dashboard">Dashboard</a>
+    </nav>
+    <h1>Support Tickets</h1>
+    <p>View saved support requests. The newest tickets appear first.</p>
+    <form method="get" class="filters">
+        <div>
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="">All categories</option>
+                @foreach (var category in HelpDesk.Web.Pages.TicketsModel.Categories)
+                {
+                    <option value="@category" selected="@(Model.Category == category)">@category</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="">All statuses</option>
+                @foreach (var status in HelpDesk.Web.Pages.TicketsModel.Statuses)
+                {
+                    <option value="@status" selected="@(Model.Status == status)">@status</option>
+                }
+            </select>
+        </div>
+        <button type="submit">Apply filters</button>
+        <a href="/Tickets">Clear filters</a>
+    </form>
+    @if (Model.Tickets.Count == 0)
+    {
+        <p class="notice" role="status">No tickets match the selected filters.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <caption>@Model.Tickets.Count matching ticket(s)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Created (UTC)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ticket in Model.Tickets)
+                    {
+                        <tr>
+                            <td>@ticket.Id</td>
+                            <td>@ticket.Title</td>
+                            <td>@ticket.Category</td>
+                            <td>@ticket.Status</td>
+                            <td><time datetime="@ticket.CreatedAtUtc.ToUniversalTime().ToString("O")">@ticket.CreatedAtUtc.ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'")</time></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</body>
+</html>
