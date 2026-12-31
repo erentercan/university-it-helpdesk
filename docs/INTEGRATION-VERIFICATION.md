@@ -8,7 +8,7 @@
 - The actual Actions job log reports: `Passed! - Failed: 0, Passed: 24, Skipped: 0, Total: 24`.
 - [Published TRX artifact](https://github.com/erentercan/university-it-helpdesk/actions/runs/52972800242/artifacts/18332968391).
 - These are existing CI results, inspected for this document.
-- Eren separately ran the full suite on Windows after pulling main at `b338870`: **24 passed, 0 failed, 0 skipped**. See [sanitized local test output](../evidence/tests/main-windows-2026-12-31.md). Manual acceptance remains pending.
+- Eren separately ran the full suite on Windows after pulling main at `b338870`: **24 passed, 0 failed, 0 skipped**. See [sanitized local test output](../evidence/tests/main-windows-2026-12-31.md). Guided manual acceptance was also performed on the same baseline; results below.
 
 ## Feature-to-evidence mapping
 
@@ -20,18 +20,18 @@
 
 The total test count is not a code-coverage measurement or proof that all acceptance requirements are satisfied.
 
-## Manual acceptance run sheet (not yet executed against this baseline)
+## Manual acceptance results — 2026-12-31
 
-Use a disposable SQLite database, synthetic data, and a private local server. See [DEVELOPMENT.md](DEVELOPMENT.md) and [REQ-02-03.md](REQ-02-03.md).
+Eren ran the scenarios on a private local server with synthetic records and a disposable SQLite database. See [actual acceptance evidence](../evidence/tests/manual-acceptance-2026-12-31.md), [DEVELOPMENT.md](DEVELOPMENT.md) and [REQ-02-03.md](REQ-02-03.md).
 
 | ID | Scenario | Expected result | Actual result |
 | --- | --- | --- | --- |
-| AT-01 | Open /CreateTicket, enter valid synthetic data, submit; restart and retrieve ticket | Confirmation with generated ID, Open status, persistent data | Pending |
-| AT-02 | Create tickets in two categories, filter /Tickets and inspect /Dashboard | Exact matches and matching counts, including zero | Pending |
-| AT-03 | Assign an Open ticket as simulated staff, advance to In Progress, Resolved and Closed | Assignment and each state persist; dashboard/list reflect each step | Pending |
-| AT-04 | Restart with Requester demo role, attempt a staff-only write; retrieve ticket | 403, original status/assignment unchanged | Pending |
+| AT-01 | Open /CreateTicket, enter valid synthetic data, submit; restart and retrieve ticket | Confirmation with generated ID, Open status, persistent data | PASS — confirmation and retrieval after restart |
+| AT-02 | Create tickets in two categories, filter /Tickets and inspect /Dashboard | Exact matches and matching counts, including zero | PASS — two records, Network filter and correct initial counts |
+| AT-03 | Assign an Open ticket as simulated staff, advance to In Progress, Resolved and Closed | Assignment and each state persist; dashboard/list reflect each step | PASS for API workflow and dashboard; manual status-filtered list at each step not inspected |
+| AT-04 | Restart with Requester demo role, attempt a staff-only write; retrieve ticket | 403, original status/assignment unchanged | PASS — HTTP 403, state Resolved and assignee unchanged |
 
-For each scenario record date, tester, commit, exact input, actual output, pass/fail and a screenshot or log. Do not count this run sheet as completed evidence.
+Results are transcribed from the tester's real terminal output and screenshots. The manual status-filtered list check at each transition is not claimed; separate automated tests cover list/dashboard consistency. No independent stakeholder acceptance is claimed.
 
 ## Review and limitations
 
