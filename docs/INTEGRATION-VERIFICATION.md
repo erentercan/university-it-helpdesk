@@ -7,7 +7,8 @@
 - [Post-merge CI run 52972800242](https://github.com/erentercan/university-it-helpdesk/actions/runs/52972800242), job 164012628682: checkout, restore, Release build, test and report upload succeeded.
 - The actual Actions job log reports: `Passed! - Failed: 0, Passed: 24, Skipped: 0, Total: 24`.
 - [Published TRX artifact](https://github.com/erentercan/university-it-helpdesk/actions/runs/52972800242/artifacts/18332968391).
-- These are existing CI results, inspected for this document; no new local execution or manual acceptance is claimed.
+- These are existing CI results, inspected for this document.
+- Eren separately ran the full suite on Windows after pulling main at `b338870`: **24 passed, 0 failed, 0 skipped**. See [sanitized local test output](../evidence/tests/main-windows-2026-12-31.md). Manual acceptance remains pending.
 
 ## Feature-to-evidence mapping
 
@@ -34,7 +35,7 @@ For each scenario record date, tester, commit, exact input, actual output, pass/
 
 ## Review and limitations
 
-PR #7 merged without a recorded GitHub peer review. A technical post-merge check is recorded on #7; the independent student review remains outstanding and must not be backdated. Issue #4 is open. PR #5's approval was delegated under Hasan's direction; independent human review evidence remains to be confirmed.
+PR #7 merged without a recorded GitHub peer review. A technical post-merge check is recorded on #7. Eren subsequently inspected three workflow-related files with technical assistance, verified the CI summary and submitted a retrospective review comment on 2026-12-31 at 13:47 UTC. This does not satisfy the original pre-merge review gate and must not be backdated. Issue #4 is open. PR #5's approval was delegated under Hasan's direction; independent human review evidence remains to be confirmed.
 
 The application is a synthetic-data prototype. Assignment/status operations are API-only and enabled for a configured development-process demo role, not authenticated per-user access. Read authorization, closing/reassignment/ownership decisions, production identity, Docker delivery/recovery and measurable NFR verification remain outstanding or unvalidated.
 
