@@ -13,7 +13,7 @@ note right of Closed
   in the current baseline.
 end note
 note bottom of Resolved
-  Unauthorized writes: 403.
+  Unauthorized well-formed writes reaching handler: 403.
   Invalid state changes: 409.
   Rejected operations leave state unchanged.
 end note

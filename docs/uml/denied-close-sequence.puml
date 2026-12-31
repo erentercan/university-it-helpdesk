@@ -6,7 +6,7 @@ participant TicketWorkflow as Workflow
 participant TicketRepository as Repo
 database SQLite
 note over Api : Development server configured as Requester
-Requester -> Api : PUT value = Closed
+Requester -> Api : PUT value = Closed (well-formed request)
 Api -> Workflow : Move(id, serverRole, Closed)
 Workflow -> Workflow : IsStaff(Requester) = false
 Workflow --> Api : Forbidden

@@ -60,6 +60,10 @@ Open process improvement: #7's review was recorded **after** merge, per [Eren's 
 
 Five source models in [UML-MODELS.md](UML-MODELS.md) were compared against the draft SRS and actual main source: Program.cs, Ticket.cs, CreateTicketModel, TicketsModel, DashboardModel, TicketRepository and TicketWorkflow. Original class source failed PlantUML generation at the database declaration. Replaced it with a database-stereotyped class, added actual bound form input, clarified separate detail endpoint, and corrected layout. Staff authorization covers well-formed commands; framework binding may reject malformed requests earlier. No app source changed. All five corrected PlantUML sources generated SVGs successfully, then PNG previews were inspected. Renderer: PlantUML 1.2025.10, Graphviz 2.42.4; run locally using `java -jar plantuml.jar -tsvg -failfast2 docs/uml/*.puml`. No external diagram-rendering service, no real data. The source, diagrams and coverage mapping still require team review and subsequent approved requirement updates.
 
+## Re-review and integration update
+
+After Eren applied the #8 review findings at head f85f20d (commits 4b8b91b and f85f20d), extracted and rendered all five revised embedded PlantUML sources locally without error. Reconciled #13 with the latest documentation base: retained Eren’s complete SRS routing/binding clarifications and the rendered model files; the denied-close sequence and state diagram now explicitly limit 403 to well-formed requests reaching the handler. No application code changes. The corrected #13 diagrams were rendered again, and the changed previews visually checked.
+
 ## Remaining acceptance steps
 - Team review the models/report, agree workflow policy, and record genuine ongoing improvement discussions (not retroactive fabricated history).
 - Reconcile approved changes from #9 and #4 with UML/SRS and rerender; do not implement or imply unapproved policy.

@@ -34,7 +34,7 @@ The alternate invalid form path does not insert a row. The API equivalent return
 
 [PlantUML source](uml/denied-close-sequence.puml)
 
-The read in this demonstration is possible because requester-specific read authorization is not implemented. The server role is not accepted from a client JSON field. This failure path is confirmed by AT-04.
+The read in this demonstration is possible because requester-specific read authorization is not implemented. The server role is not accepted from a client JSON field. The 403 applies to well-formed requests reaching the handler; routing and binding may reject malformed requests earlier. This failure path is confirmed by AT-04.
 
 ## 5. State diagram — ticket lifecycle (SR-03, SR-09–12)
 
