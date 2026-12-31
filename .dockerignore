@@ -1,0 +1,12 @@
+**
+!src/
+!src/HelpDesk.Web/
+!src/HelpDesk.Web/**/
+!src/HelpDesk.Web/**/*.cs
+!src/HelpDesk.Web/**/*.csproj
+!src/HelpDesk.Web/**/*.cshtml
+!src/HelpDesk.Web/wwwroot/**
+**/bin
+**/obj
+**/data
+**/*.db*

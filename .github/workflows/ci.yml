@@ -6,12 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
@@ -34,3 +40,44 @@ jobs:
           name: test-results
           path: '**/TestResults/*.trx'
           if-no-files-found: warn
+
+
+      - name: Build versioned candidate and previous application
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          docker compose config -q
+          docker build --build-arg REVISION="$GITHUB_SHA" -t "helpdesk:$GITHUB_SHA" .
+          mkdir -p "$RUNNER_TEMP/previous"
+          git archive "$BASE" src/HelpDesk.Web | tar -x -C "$RUNNER_TEMP/previous"
+          cp Dockerfile .dockerignore "$RUNNER_TEMP/previous/"
+          docker build --build-arg REVISION="$BASE" -t "helpdesk:$BASE" "$RUNNER_TEMP/previous"
+          echo "PREVIOUS=helpdesk:$BASE" >> "$GITHUB_ENV"
+
+      - name: Private deployment, migration and rollback
+        run: |
+          set -o pipefail
+          bash ops/recovery.sh "helpdesk:$GITHUB_SHA" "$PREVIOUS" 2>&1 | tee recovery.log
+
+      - name: Preserve deployment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-${{ github.sha }}
+          path: recovery.log
+
+      - name: Package tested image
+        run: |
+          docker save "helpdesk:$GITHUB_SHA" | gzip > helpdesk.tar.gz
+          sha256sum helpdesk.tar.gz > helpdesk.sha256
+
+      - name: Publish versioned test release
+        uses: actions/upload-artifact@v4
+        with:
+          name: helpdesk-${{ github.sha }}
+          path: |
+            helpdesk.tar.gz
+            helpdesk.sha256
+          if-no-files-found: error
+          compression-level: 0
+
