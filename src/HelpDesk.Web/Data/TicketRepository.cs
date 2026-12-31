@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 
 namespace HelpDesk.Web.Data;
 
-public sealed class TicketRepository
+public sealed partial class TicketRepository
 {
     private readonly string _connectionString;
 
@@ -34,6 +34,17 @@ public sealed class TicketRepository
             );
             """;
         command.ExecuteNonQuery();
+
+        // Existing REQ-01 databases do not yet have an assignee column.
+        using var transaction = connection.BeginTransaction();
+        command.Transaction = transaction;
+        command.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Tickets') WHERE name = 'AssigneeId'";
+        if ((long)command.ExecuteScalar()! == 0)
+        {
+            command.CommandText = "ALTER TABLE Tickets ADD COLUMN AssigneeId TEXT NULL";
+            command.ExecuteNonQuery();
+        }
+        transaction.Commit();
     }
 
     public void Add(Ticket ticket)
@@ -42,12 +53,13 @@ public sealed class TicketRepository
         using var command = connection.CreateCommand();
         command.CommandText = """
             INSERT INTO Tickets
-                (Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId)
+                (Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId)
             VALUES
-                ($id, $title, $description, $category, $status, $created, $requester);
+                ($id, $title, $description, $category, $status, $created, $requester, $assignee);
             """;
 
         command.Parameters.AddWithValue("$id", ticket.Id.ToString("D"));
+        command.Parameters.AddWithValue("$assignee", (object?)ticket.AssigneeId ?? DBNull.Value);
         command.Parameters.AddWithValue("$title", ticket.Title);
         command.Parameters.AddWithValue("$description", ticket.Description);
         command.Parameters.AddWithValue("$category", ticket.Category);
@@ -65,7 +77,7 @@ public sealed class TicketRepository
         using var connection = OpenConnection();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId
+            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId
             FROM Tickets
             WHERE Id = $id;
             """;
@@ -85,7 +97,7 @@ public sealed class TicketRepository
         using var connection = OpenConnection();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId
+            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId
             FROM Tickets
             WHERE ($category IS NULL OR Category = $category)
               AND ($status IS NULL OR Status = $status)
@@ -129,7 +141,8 @@ public sealed class TicketRepository
             reader.GetString(5),
             CultureInfo.InvariantCulture,
             DateTimeStyles.RoundtripKind),
-        reader.IsDBNull(6) ? null : reader.GetString(6));
+        reader.IsDBNull(6) ? null : reader.GetString(6),
+        reader.IsDBNull(7) ? null : reader.GetString(7));
 
     private SqliteConnection OpenConnection()
     {

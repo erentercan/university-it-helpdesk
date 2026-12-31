@@ -1,0 +1,37 @@
+  HelpDesk.Web -> src/HelpDesk.Web/bin/Release/net10.0/HelpDesk.Web.dll
+  HelpDesk.Tests -> tests/HelpDesk.Tests/bin/Release/net10.0/HelpDesk.Tests.dll
+Test run for tests/HelpDesk.Tests/bin/Release/net10.0/HelpDesk.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:07.84]     HelpDesk.Tests.TicketWorkflowTests.AssignedTicketFollowsWorkflowAcrossRestarts [FAIL]
+[xUnit.net 00:00:09.19]     HelpDesk.Tests.TicketWorkflowTests.RequesterCannotCloseResolvedTicket [FAIL]
+  Failed HelpDesk.Tests.TicketWorkflowTests.AssignedTicketFollowsWorkflowAcrossRestarts [5 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: NoContent
+Actual:   NotFound
+  Stack Trace:
+     at HelpDesk.Tests.TicketWorkflowTests.Change(Guid id, String action, String value, HttpStatusCode expected, String role, String environment) in tests/HelpDesk.Tests/TicketWorkflowTests.cs:line 38
+   at HelpDesk.Tests.TicketWorkflowTests.AssignedTicketFollowsWorkflowAcrossRestarts() in tests/HelpDesk.Tests/TicketWorkflowTests.cs:line 54
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketWorkflowTests.RequesterCannotCloseResolvedTicket [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: NoContent
+Actual:   NotFound
+  Stack Trace:
+     at HelpDesk.Tests.TicketWorkflowTests.Change(Guid id, String action, String value, HttpStatusCode expected, String role, String environment) in tests/HelpDesk.Tests/TicketWorkflowTests.cs:line 38
+   at HelpDesk.Tests.TicketWorkflowTests.RequesterCannotCloseResolvedTicket() in tests/HelpDesk.Tests/TicketWorkflowTests.cs:line 70
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:10.21]     HelpDesk.Tests.TicketWorkflowTests.InvalidChangesPreserveOpenTicket [FAIL]
+  Failed HelpDesk.Tests.TicketWorkflowTests.InvalidChangesPreserveOpenTicket [969 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Forbidden
+Actual:   NotFound
+  Stack Trace:
+     at HelpDesk.Tests.TicketWorkflowTests.Change(Guid id, String action, String value, HttpStatusCode expected, String role, String environment) in tests/HelpDesk.Tests/TicketWorkflowTests.cs:line 38
+   at HelpDesk.Tests.TicketWorkflowTests.InvalidChangesPreserveOpenTicket() in tests/HelpDesk.Tests/TicketWorkflowTests.cs:line 81
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     3, Passed:    10, Skipped:     0, Total:    13, Duration: 8 s - HelpDesk.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
