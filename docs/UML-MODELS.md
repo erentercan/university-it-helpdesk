@@ -1,6 +1,6 @@
 # UML models — integrated MVP
 
-Version 0.2, 31 December 2026. Draft aligned with main `b338870` and [SRS](SRS.md). These are models of the observed implementation and intended actor goals, not a claim of production access enforcement. All five source diagrams are provided in PlantUML notation; render and inspect them with a local PlantUML installation before final report export. They have not been rendered in this drafting session.
+Version 0.2, 31 December 2026. Draft aligned with main `b338870` and [SRS](SRS.md). These are models of the observed implementation and intended actor goals, not a claim of production access enforcement. All five source diagrams are provided in PlantUML notation; render and inspect them with a local PlantUML installation before final report export. The class notation and denied-close sequence were corrected following the PR #8 review; rendering the revised models remains part of #10.
 
 ## 1. Use case diagram — system boundary (UR-01–06)
 
@@ -83,7 +83,7 @@ class WorkflowChange {
   +Value : string [0..1]
 }
 class "Minimal API endpoints" as Api <<boundary>>
-database "SQLite / Tickets" as DB
+class "SQLite / Tickets" as DB <<database>>
 CreateTicketModel --> "1" TicketRepository
 TicketsModel --> "1" TicketRepository
 DashboardModel --> "1" TicketRepository
@@ -145,26 +145,27 @@ The alternate invalid form path does not insert a row. The API equivalent return
 ```plantuml
 @startuml
 actor "Requester (demo)" as Requester
-participant "PUT /tickets/{id}/status" as Api
+participant "PUT /tickets/{id}/status" as StatusApi
+participant "GET /tickets/{id}" as DetailApi
 participant TicketWorkflow as Workflow
 participant TicketRepository as Repo
 database SQLite
-note over Api : Development server configured as Requester
-Requester -> Api : PUT value = Closed
-Api -> Workflow : Move(id, serverRole, Closed)
+note over StatusApi : Development server configured as Requester
+Requester -> StatusApi : PUT value = Closed (well-formed request)
+StatusApi -> Workflow : Move(id, serverRole, Closed)
 Workflow -> Workflow : IsStaff(Requester) = false
-Workflow --> Api : Forbidden
-Api --> Requester : HTTP 403
+Workflow --> StatusApi : Forbidden
+StatusApi --> Requester : HTTP 403
 note over Workflow,SQLite
   No write is issued.
   Previously Resolved ticket remains unchanged.
 end note
-Requester -> Api : GET /tickets/{id} (detail endpoint)
-Api -> Repo : FindById(id)
+Requester -> DetailApi : GET /tickets/{id}
+DetailApi -> Repo : FindById(id)
 Repo -> SQLite : SELECT by ID
 SQLite --> Repo : Resolved row, assignee tech-01
-Repo --> Api : Ticket
-Api --> Requester : HTTP 200, unchanged ticket
+Repo --> DetailApi : Ticket
+DetailApi --> Requester : HTTP 200, unchanged ticket
 @enduml
 ```
 
@@ -188,7 +189,7 @@ note right of Closed
   in the current baseline.
 end note
 note bottom of Resolved
-  Unauthorized writes: 403.
+  Unauthorized well-formed writes reaching the handler: 403.
   Invalid state changes: 409.
   Rejected operations leave state unchanged.
 end note
