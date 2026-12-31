@@ -1,0 +1,13 @@
+services:
+  web:
+    image: ${HELPDESK_IMAGE:-helpdesk:local}
+    build:
+      context: .
+      args:
+        REVISION: ${REVISION:-local}
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - tickets:/data
+volumes:
+  tickets:
