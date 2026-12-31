@@ -1,0 +1,64 @@
+@startuml
+hide empty members
+class Ticket {
+  +Id : Guid
+  +Title : string
+  +Description : string
+  +Category : string
+  +Status : string
+  +CreatedAtUtc : DateTimeOffset
+  +RequesterId : string [0..1]
+  +AssigneeId : string [0..1]
+}
+class TicketRepository {
+  +TicketRepository(databasePath : string)
+  +Add(ticket : Ticket) : void
+  +FindById(id : Guid) : Ticket?
+  +List(category : string?, status : string?) : IReadOnlyList<Ticket>
+  +GetStatusCounts() : IReadOnlyDictionary<string, int>
+  ~TryAssign(id, assignee) : WriteResult
+  ~TryMove(id, previous, target) : WriteResult
+}
+class TicketWorkflow {
+  +Assign(id, role, assignee) : HttpStatusCode
+  +Move(id, role, target) : HttpStatusCode
+}
+class CreateTicketModel {
+  +Input : TicketFormInput
+  +CreatedTicket : Ticket?
+  +OnGet(createdId : Guid?) : void
+  +OnPost() : IActionResult
+}
+class TicketFormInput {
+  +Title : string
+  +Description : string
+  +Category : string
+}
+class TicketsModel
+class DashboardModel
+class CreateTicketRequest {
+  +Title : string
+  +Description : string
+  +Category : string
+}
+class WorkflowChange {
+  +Value : string [0..1]
+}
+class "Minimal API endpoints" as Api <<boundary>>
+class "SQLite / Tickets" as DB <<database>>
+CreateTicketModel --> "1" TicketRepository
+CreateTicketModel --> TicketFormInput : binds
+TicketsModel --> "1" TicketRepository
+DashboardModel --> "1" TicketRepository
+TicketWorkflow --> "1" TicketRepository
+TicketRepository ..> "0..*" Ticket : reads / writes
+TicketRepository --> DB : parameterized SQL
+Api ..> TicketRepository : create / read
+Api ..> TicketWorkflow : staff writes
+Api ..> CreateTicketRequest
+Api ..> WorkflowChange
+note right of Ticket
+  Requester and assignee are nullable references,
+  not implemented authenticated user entities.
+end note
+@enduml
