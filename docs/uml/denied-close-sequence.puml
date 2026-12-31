@@ -1,0 +1,24 @@
+@startuml
+actor "Requester (demo)" as Requester
+participant "PUT /tickets/{id}/status" as Api
+participant "GET /tickets/{id}" as Detail
+participant TicketWorkflow as Workflow
+participant TicketRepository as Repo
+database SQLite
+note over Api : Development server configured as Requester
+Requester -> Api : PUT value = Closed
+Api -> Workflow : Move(id, serverRole, Closed)
+Workflow -> Workflow : IsStaff(Requester) = false
+Workflow --> Api : Forbidden
+Api --> Requester : HTTP 403
+note over Workflow,SQLite
+  No write is issued.
+  Previously Resolved ticket remains unchanged.
+end note
+Requester -> Detail : GET /tickets/{id}
+Detail -> Repo : FindById(id)
+Repo -> SQLite : SELECT by ID
+SQLite --> Repo : Resolved row, assignee tech-01
+Repo --> Detail : Ticket
+Detail --> Requester : HTTP 200, unchanged ticket
+@enduml

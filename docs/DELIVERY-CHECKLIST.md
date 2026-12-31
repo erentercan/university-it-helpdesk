@@ -7,10 +7,10 @@ Status snapshot: 2026-12-31. The following is a proposed work plan, not a claim 
 | Core ticket creation, list/dashboard, workflow APIs | Merged (#5, #6, #7); 24/24 post-merge CI tests | All |
 | Manual integrated acceptance evidence | Guided Windows session recorded; core scenarios passed; status-filtered list per transition not manually inspected | Eren + another student |
 | Requirements/SRS | [SRS v0.2 draft](SRS.md): 6 user requirements, 12 functional system requirements, 4 measurable NFR targets, two form specifications, decision table, three scenarios; team/client validation pending | Eren |
-| UML | [Five UML model sources drafted](UML-MODELS.md); render, inspect and review before final export | Hasan |
+| UML | [Five UML model sources drafted](UML-MODELS.md); [rendered and technically inspected](UML-MODELS.md), team review before final export | Hasan |
 | TDD/evidence audit | Existing genuine Red/Green and some Refactor records; map at least five complete representative cycles, at least one per member; do not fabricate missing history | All |
 | DevOps delivery | CI build/test verified; Docker packaging, independent setup, deployment and rollback/recovery demonstration pending | Berke |
-| Kanban/process | Verify board status, WIP, actual cycle time/throughput/age/bottleneck, defect analysis and process improvements | Hasan + all |
+| Kanban/process | [Observed board, measured flow and two verified improvements](KANBAN-FLOW.md); team policy/continued discussions and final refresh pending | Hasan + all |
 | Client/stakeholder work | [Validation register](REQUIREMENTS-VALIDATION.md) prepared; direct stakeholder interaction, actual weekly/independent feedback and two genuine requirement changes (one implemented rule) pending | All |
 | Final report and presentation | Pending; all deliverables in English; include evidence links and actual AI assistance disclosure | All |
 

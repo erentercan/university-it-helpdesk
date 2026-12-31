@@ -1,0 +1,28 @@
+@startuml
+actor Requester
+participant Browser
+participant CreateTicketModel as Page
+participant TicketRepository as Repo
+database SQLite
+Requester -> Browser : Enter title, description, category
+Browser -> Page : POST /CreateTicket (form + antiforgery)
+Page -> Page : Validate and trim input
+alt valid input
+  Page -> Page : Create GUID, UTC timestamp, Open ticket
+  Page -> Repo : Add(ticket)
+  Repo -> SQLite : INSERT with parameters
+  SQLite --> Repo : Insert succeeds
+  Repo --> Page : Return
+  Page --> Browser : 302 redirect with createdId
+  Browser -> Page : GET /CreateTicket?createdId=...
+  Page -> Repo : FindById(id)
+  Repo -> SQLite : SELECT by ID
+  SQLite --> Repo : Stored row
+  Repo --> Page : Ticket
+  Page --> Browser : 200 confirmation with ID/status
+  Browser --> Requester : Success message
+else invalid input
+  Page --> Browser : Redisplay validation errors
+  Browser --> Requester : Correct form input
+end
+@enduml
