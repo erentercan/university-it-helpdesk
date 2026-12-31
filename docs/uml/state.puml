@@ -1,0 +1,20 @@
+@startuml
+[*] --> Open : Valid creation
+Open --> Open : Assign / reassign [staff, valid assignee]
+Open --> InProgress : Start [staff, assigned]
+InProgress --> Resolved : Resolve [staff, assigned]
+Resolved --> Closed : Close [staff, assigned]
+state "In Progress" as InProgress
+note left of Open
+  No unassigned start.
+end note
+note right of Closed
+  No reopen or reassignment
+  in the current baseline.
+end note
+note bottom of Resolved
+  Unauthorized well-formed writes reaching handler: 403.
+  Invalid state changes: 409.
+  Rejected operations leave state unchanged.
+end note
+@enduml
