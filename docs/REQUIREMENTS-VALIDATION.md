@@ -60,7 +60,7 @@ Record each genuine request: ID, date, requester, reason, original and revised s
 | --- | --- | --- | --- |
 | CR-01 | Shared synthetic ticket reads (SR-04–07) | Students see only their own tickets; another student's record must not appear in list/detail. Identity, staff access and dashboard policy require design confirmation. | Requested, pending scope/approval; identity and authorization dependency. |
 | CR-02 | Forward-only workflow, Closed terminal (SR-10–11) | Students and IT staff may reopen when problem persists, no numerical limit. Proposed Closed to Open, staff or owning requester only; transition, retained assignment and identity details need confirmation. | Requested, pending implementation and detailed policy. |
-| CR-03 | All matching tickets ordered newest first, ID tie-break (SR-05) | Normal/Urgent choice at creation; older Urgent precedes newer Normal, visible text and color, existing tickets Normal. Proposed engineering defaults: omitted priority Normal, invalid values rejected, preserve category/status filters and within-priority ordering. | Design liked by Tarık per Eren, 2027-01-01; test-first implementation authorized to proceed for review. Red tests committed; execution pending. Affects SR-01–05, FS-01, SC-02, data model and class diagram. |
+| CR-03 | All matching tickets ordered newest first, ID tie-break (SR-05) | Normal/Urgent choice at creation; older Urgent precedes newer Normal, visible text and color, existing tickets Normal. Proposed engineering defaults: omitted priority Normal, invalid values rejected, preserve category/status filters and within-priority ordering. | Design liked by Tarık per Eren, 2027-01-01; test-first implementation authorized to proceed for review. Red 24 pass/3 fail, Green 27 pass, Refactor 27 pass in CI; Eren reports 27/27 on Windows. [PR #16](https://github.com/erentercan/university-it-helpdesk/pull/16). Manual browser acceptance and peer review pending. Affects SR-01–05, FS-01, SC-02, data model and class diagram. |
 
 Response deadlines, escalation, closure authority, reassignment and NFR thresholds remain unresolved; no decisions attributed to the participant beyond the actual reported answers.
 
@@ -68,4 +68,4 @@ Known engineering change (not counted as a product requirement change): Hasan id
 
 ## 6. Next action
 
-Record team review of CR-03 and test-first evidence, revise SRS and UML after implementation, and obtain follow-up feedback on the actual priority feature. Confirm remaining policies and NFRs. An independent human requirements review remains required. Prepared with ChatGPT assistance; no simulated stakeholder testimony has been generated.
+Record team review of CR-03; SRS revised, UML updates pending, and obtain follow-up feedback on the actual priority feature. Confirm remaining policies and NFRs. An independent human requirements review remains required. Prepared with ChatGPT assistance; no simulated stakeholder testimony has been generated.
