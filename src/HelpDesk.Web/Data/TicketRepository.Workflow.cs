@@ -10,7 +10,8 @@ public sealed partial class TicketRepository
     internal WriteResult TryMove(Guid id, string previous, string target) =>
         Update(id, """
             UPDATE Tickets SET Status = $value
-            WHERE Id = $id AND Status = $previous AND AssigneeId IN ('tech-01', 'tech-02')
+            WHERE Id = $id AND Status = $previous
+              AND AssigneeId IN ($firstTech, $secondTech)
             """, target, previous);
 
     // Guard the write itself so two concurrent requests cannot both advance the same step.
@@ -21,7 +22,12 @@ public sealed partial class TicketRepository
         command.CommandText = sql;
         command.Parameters.AddWithValue("$id", id.ToString("D"));
         command.Parameters.AddWithValue("$value", value);
-        if (previous != null) command.Parameters.AddWithValue("$previous", previous);
+        if (previous != null)
+        {
+            command.Parameters.AddWithValue("$previous", previous);
+            command.Parameters.AddWithValue("$firstTech", TechnicianIds.First);
+            command.Parameters.AddWithValue("$secondTech", TechnicianIds.Second);
+        }
         if (command.ExecuteNonQuery() == 1) return WriteResult.Updated;
         return FindById(id) == null ? WriteResult.NotFound : WriteResult.Conflict;
     }
