@@ -42,7 +42,7 @@ Definition of Done for remaining work: accepted criteria, passing relevant tests
 
 ## 5. Testing and defect learning
 
-[Testing evidence](TESTING-EVIDENCE.md) distinguishes complete representative cycles from partial historical pairs. Four complete grouped cycles have verified evidence at this snapshot: Hasan's list/dashboard, Berke's initial workflow, Eren's CR-03 candidate and Berke's invalid-stored-assignee fix. Eren also has four genuine Red–Green pairs with later shared test refactoring; they are not inflated into independent complete cycles. A fifth UTC normalization cycle has been proposed and authorized, but must not be counted until actual Red, Green and Refactor results are verified.
+[Testing evidence](TESTING-EVIDENCE.md) distinguishes complete representative cycles from partial historical pairs. Five complete grouped cycles have evidence at this snapshot: Hasan's list/dashboard, Berke's initial workflow, Eren's CR-03 candidate, Berke's invalid-stored-assignee fix and Hasan's UTC timestamp normalization candidate. Eren also has four genuine Red–Green pairs with later shared test refactoring; they are not inflated into independent complete cycles. The fifth cycle (#21) has committed local Red/Green/Refactor outputs (27 pass/3 fail → 30/30 → 30/30) and an approved technical review. It canonicalizes new writes only; preexisting mixed-offset rows are not migrated. Final combined CI and merge remain pending.
 
 | Evidence | Observed result |
 | --- | --- |
@@ -50,6 +50,7 @@ Definition of Done for remaining work: accepted criteria, passing relevant tests
 | CR-03 #16 | Red 24 pass/3 fail → Green 27/27 → Refactor 27/27; local Windows 27/27; browser urgent label/order observed |
 | Invalid-assignee #17 | Red 24 pass/3 fail → Green 27/27 → Refactor 27/27; main post-merge CI successful |
 | Combined #16 + #17 candidate | 30/30 on merge 95c207b, recovery/package succeeded; Hasan also reported independent local 30/30 and isolated HTTP checks |
+| UTC normalization #21 | Local Red 27 pass/3 fail → Green 30/30 → Refactor 30/30; review approved, combined main integration pending |
 | Fault injection | Original 403 test passed; temporarily removed guard, expected 403 got 204, test failed; restored full 24/24 and clean worktree removed |
 
 Representative defect lessons: missing validation returned 201 for blank title during Red; missing durable retrieval returned 404 during Red; shared default test database threatened isolation and was corrected; malformed PlantUML class syntax was corrected and diagrams rendered; invalid stored assignee previously allowed advancement and #17 corrected the atomic SQL guard. The authorization fault was deliberately injected in a detached temporary worktree, not a production incident.
@@ -69,7 +70,7 @@ The proposal listed limited time, TDD difficulty, integration conflicts and uncl
 | Risk | Owner | Likelihood / impact | Mitigation / remaining exposure |
 | --- | --- | --- | --- |
 | Incomplete client decisions and privacy | Eren | High / high | Local synthetic prototype, explicit CR-01/02 and pending closure/deadline decisions; no production exposure |
-| Insufficient TDD or review evidence | All | Medium / high | Genuine linked Red/Green/Refactor, peer review gates, fifth cycle outstanding |
+| Insufficient TDD or review evidence | All | Medium / high | Genuine linked Red/Green/Refactor, peer review gates, fifth cycle evidenced, integration outstanding |
 | Board drift and limited time | Hasan | High / medium | Dated flow snapshots, coordinate open issues and document missing transitions |
 | Migration or rollback data loss | Berke | Medium / high | Isolated volume, backup/checksum/recovery rehearsal; no guarantee beyond tested versions |
 | Final artifact scope mismatch | Eren | Medium / high | Pin reviewed source revision, verify latest CI and coverage scope; do not label candidate as released |
@@ -80,7 +81,7 @@ Main deviations: workflow is API-only, real identity/privacy and reopen/deadline
 ## 8. Contributions and learning
 
 - **Eren Tercan:** creation, validation and SQLite persistence (#5), form testing and test isolation, integrated evidence/SRS (#8), stakeholder feedback and priority change (#16), coverage/fault execution, independent Docker setup and review of #13/#14/#17/#18/#19.
-- **Hasan Hüseyin Demir:** list/filter/dashboard implementation and tests (#6), UML correction and Kanban measurements (#13), CR-03 diagrams (#18), integrated priority review and dated Kanban update (#19). Fifth-cycle proposal tracked in #12; no execution claimed here.
+- **Hasan Hüseyin Demir:** list/filter/dashboard implementation and tests (#6), UML correction and Kanban measurements (#13), CR-03 diagrams (#18), integrated priority review and dated Kanban update (#19). UTC normalization test-first fix (#21), with captured local runs and approved review.
 - **Berke Ozan:** assignment/state rules and storage tests (#7), private Docker/CI recovery (#14), invalid-assignee TDD (#17), testing-evidence review (#15).
 
 The work used AI assistance for code, tests, documentation, diagnosis and technical review under team members' direction; specific delegated reviews are disclosed in their records. No assistance-generated statement is treated as independent stakeholder testimony or an unaided human review. Each student must personally explain and defend their contribution.
@@ -91,4 +92,4 @@ Use the reviewed revision and its successful CI artifact. For local development:
 
 ## 10. Delivery verdict and evidence
 
-The tested local MVP is coherent; release readiness is conditional on final peer review and integrated CI. Outstanding course evidence is not hidden: fifth cycle, independently reviewed requirements, exact policy decisions, recurring feedback/discussions, full NFR validation/usability and final client acceptance. Use the [single evidence index](EVIDENCE-INDEX.md) and [repository](https://github.com/erentercan/university-it-helpdesk), [board](https://github.com/users/erentercan/projects/1/views/1), [Actions](https://github.com/erentercan/university-it-helpdesk/actions). Confirm instructor access and update final revision/tag from actual successful run before submission.
+The tested local MVP is coherent; release readiness is conditional on final peer review and integrated CI. Outstanding course evidence is not hidden: final integration of fifth cycle, independently reviewed requirements, exact policy decisions, recurring feedback/discussions, full NFR validation/usability and final client acceptance. Use the [single evidence index](EVIDENCE-INDEX.md) and [repository](https://github.com/erentercan/university-it-helpdesk), [board](https://github.com/users/erentercan/projects/1/views/1), [Actions](https://github.com/erentercan/university-it-helpdesk/actions). Confirm instructor access and update final revision/tag from actual successful run before submission.
