@@ -68,4 +68,4 @@ Known engineering change (not counted as a product requirement change): Hasan id
 
 ## 6. Next action
 
-Record team review of CR-03; SRS revised, UML updates pending, and obtain follow-up feedback on the actual priority feature. Confirm remaining policies and NFRs. An independent human requirements review remains required. Prepared with ChatGPT assistance; no simulated stakeholder testimony has been generated.
+Record team review of CR-03; SRS and UML revised (PR #18 merged into PR #16 after review), and obtain follow-up feedback on the actual priority feature. Confirm remaining policies and NFRs. An independent human requirements review remains required. Prepared with ChatGPT assistance; no simulated stakeholder testimony has been generated.
