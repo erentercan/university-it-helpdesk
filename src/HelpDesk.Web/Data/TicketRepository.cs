@@ -72,7 +72,7 @@ public sealed partial class TicketRepository
         command.Parameters.AddWithValue("$category", ticket.Category);
         command.Parameters.AddWithValue("$status", ticket.Status);
         command.Parameters.AddWithValue(
-            "$created", ticket.CreatedAtUtc.ToString("O", CultureInfo.InvariantCulture));
+            "$created", ticket.CreatedAtUtc.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture));
         command.Parameters.AddWithValue(
             "$requester", (object?)ticket.RequesterId ?? DBNull.Value);
 
