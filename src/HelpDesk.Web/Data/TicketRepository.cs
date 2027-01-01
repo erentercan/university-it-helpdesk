@@ -44,6 +44,12 @@ public sealed partial class TicketRepository
             command.CommandText = "ALTER TABLE Tickets ADD COLUMN AssigneeId TEXT NULL";
             command.ExecuteNonQuery();
         }
+        command.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Tickets') WHERE name = 'Priority'";
+        if ((long)command.ExecuteScalar()! == 0)
+        {
+            command.CommandText = "ALTER TABLE Tickets ADD COLUMN Priority TEXT NOT NULL DEFAULT 'Normal'";
+            command.ExecuteNonQuery();
+        }
         transaction.Commit();
     }
 
@@ -53,13 +59,14 @@ public sealed partial class TicketRepository
         using var command = connection.CreateCommand();
         command.CommandText = """
             INSERT INTO Tickets
-                (Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId)
+                (Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId, Priority)
             VALUES
-                ($id, $title, $description, $category, $status, $created, $requester, $assignee);
+                ($id, $title, $description, $category, $status, $created, $requester, $assignee, $priority);
             """;
 
         command.Parameters.AddWithValue("$id", ticket.Id.ToString("D"));
         command.Parameters.AddWithValue("$assignee", (object?)ticket.AssigneeId ?? DBNull.Value);
+        command.Parameters.AddWithValue("$priority", ticket.Priority);
         command.Parameters.AddWithValue("$title", ticket.Title);
         command.Parameters.AddWithValue("$description", ticket.Description);
         command.Parameters.AddWithValue("$category", ticket.Category);
@@ -77,7 +84,7 @@ public sealed partial class TicketRepository
         using var connection = OpenConnection();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId
+            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId, Priority
             FROM Tickets
             WHERE Id = $id;
             """;
@@ -97,11 +104,11 @@ public sealed partial class TicketRepository
         using var connection = OpenConnection();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId
+            SELECT Id, Title, Description, Category, Status, CreatedAtUtc, RequesterId, AssigneeId, Priority
             FROM Tickets
             WHERE ($category IS NULL OR Category = $category)
               AND ($status IS NULL OR Status = $status)
-            ORDER BY CreatedAtUtc DESC, Id DESC;
+            ORDER BY CASE WHEN Priority = 'Urgent' THEN 0 ELSE 1 END, CreatedAtUtc DESC, Id DESC;
             """;
         command.Parameters.AddWithValue("$category", (object?)category ?? DBNull.Value);
         command.Parameters.AddWithValue("$status", (object?)status ?? DBNull.Value);
@@ -142,7 +149,8 @@ public sealed partial class TicketRepository
             CultureInfo.InvariantCulture,
             DateTimeStyles.RoundtripKind),
         reader.IsDBNull(6) ? null : reader.GetString(6),
-        reader.IsDBNull(7) ? null : reader.GetString(7));
+        reader.IsDBNull(7) ? null : reader.GetString(7),
+        reader.GetString(8));
 
     private SqliteConnection OpenConnection()
     {
