@@ -1,6 +1,6 @@
 # Windows coverage measurement — 2027-01-01
 
-Tester: Eren Tercan, with technical assistance. Source baseline b10724ab6c4b65e41cb8e3628e03d88f322dee9b (last reported checkout; HEAD was not printed again in this specific coverage transcript). Actual supplied terminal output and Cobertura XML were inspected. No additional test run was performed by the document author.
+Tester: Eren Tercan, with technical assistance. Source baseline b10724ab6c4b65e41cb8e3628e03d88f322dee9b (the immediately following Git status/HEAD output confirmed this clean checkout). Actual supplied terminal output and Cobertura XML were inspected. No additional test run was performed by the document author.
 
 ```powershell
 $results = Join-Path $env:TEMP ("helpdesk-coverage-" + [guid]::NewGuid())
@@ -30,6 +30,6 @@ Raw XML collector totals (different denominator; do not substitute for scoped so
 
 ## Gaps and interpretation
 
-Program.cs 18–19: default SQLite path fallback not exercised; tests deliberately configure isolated paths. Do not weaken isolation just to increase coverage. CreateTicket.cshtml.cs 37, 42, 47, 52: form-side invalid title, description, category and invalid ModelState return. Existing JSON API invalid input tests do not exercise these form paths. Add actual form rejection/no-insert tests in subsequent work. 100% measured workflow line/branch coverage does not prove all input combinations, security or requirements correctness. Controlled fault detection and approved requirement change remain separate pending criteria.
+Program.cs 18–19: default SQLite path fallback not exercised; tests deliberately configure isolated paths. Do not weaken isolation just to increase coverage. CreateTicket.cshtml.cs 37, 42, 47, 52: form-side invalid title, description, category and invalid ModelState return. Existing JSON API invalid input tests do not exercise these form paths. Add actual form rejection/no-insert tests in subsequent work. 100% measured workflow line/branch coverage does not prove all input combinations, security or requirements correctness. Controlled fault detection is documented separately and completed; CR-03 candidate regression is also verified. This measurement predates both subsequent code changes.
 
 This is an auditable derived summary of supplied XML, not a full raw coverage archive. Reproduce the calculation from original XML or rerun the documented command.
