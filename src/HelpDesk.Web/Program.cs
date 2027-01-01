@@ -56,7 +56,7 @@ app.MapPost("/tickets", (CreateTicketRequest request, TicketRepository tickets) 
         return Results.BadRequest(new { error = "Category must be Network, Hardware, Software, or Account." });
     }
 
-    if (request.Priority is not ("Normal" or "Urgent"))
+    if (!TicketPriority.IsValid(request.Priority))
     {
         return Results.BadRequest(new { error = "Priority must be Normal or Urgent." });
     }
