@@ -40,7 +40,7 @@ At least three distinct integration scenarios exist (creation/persistence, list/
 
 Coverage gaps to investigate: isolated business-rule unit tests without web host/SQLite, invalid input asserting no inserted row rather than only HTTP status, browser-side invalid submission, deterministic tie-break and UI status filter beyond manually observed cases, exact NFR matrices, real read authorization and unapproved operational rules. These are audit observations, not fabricated failures.
 
-## 3. Measured code coverage plan
+## 3. Measured code coverage
 
 Target: at least 80% **line coverage of the core business source**, a proposed metric interpretation for the course target. Report branch coverage separately where the collector supplies it; do not claim an unmeasured percentage. Scope declared before execution: Program.cs (minimal API validation/role resolution), Data/TicketWorkflow.cs, Data/TicketRepository.cs, Data/TicketRepository.Workflow.cs, Pages/CreateTicket.cshtml.cs, Pages/Tickets.cshtml.cs and Pages/Dashboard.cshtml.cs. Exclude generated Razor, test assemblies, external packages and DTO-only models. Use unique executable source lines per file; combine hits across classes sharing a file, not average percentages across unequal files. Report file-level lines covered/total, aggregate ratio and collector limitations; do not silently omit a missing core file. The project uses VSTest with Microsoft.NET.Test.Sdk 17.14.1. Microsoft documents Cobertura collection via `--collect "Code Coverage;Format=Cobertura"` ([source](https://learn.microsoft.com/en-us/visualstudio/test/customizing-code-coverage-analysis?view=visualstudio)). No package or runtime change required for the initial attempt.
 
@@ -52,7 +52,7 @@ dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj --configuration Release -
 Get-ChildItem $results -Recurse -Filter *.xml | Select-Object FullName
 ```
 
-**Actual result:** pending. Record the executed revision, raw report and test count; sanitize local paths for public evidence. If the collector cannot produce a report, record the failure, diagnose, and retry. Never use 24/24 as 100% coverage.
+**Actual result (2027-01-01): PASS.** Eren ran the Release suite with Cobertura collection: 24 passed, 0 failed/skipped; 3.1 s test duration, 7.4 s overall. All seven predeclared core files present. Unique executable source lines: **251/257 = 97.67%** (target 80% met). Branches: **81/86 = 94.19%**. Raw HelpDesk.Web package: 92.93% lines, 94.79% branches. [Detailed measured evidence, per-file counts, original XML hash and gaps](../evidence/tests/coverage-windows-2027-01-01.md). Original raw XML retained locally because it contains workstation paths; public evidence is a derived summary. HEAD not repeated in coverage transcript; last reported revision b10724a. Form invalid-input paths and default-path fallback are uncovered. Coverage is not proof of correctness.
 
 ## 4. Isolated controlled fault exercise
 
@@ -76,4 +76,4 @@ The first two rows are development-stage missing behavior exposed by genuine TDD
 
 The requirement change from #9 is not approved yet. Record the actual stakeholder request, old/new rule and source, revise tests first, implement, refactor and rerun; update SRS, decision table, UML and links. No arbitrary new policy is introduced by this audit. PR #5 review was delegated with disclosed AI assistance; #7 review was retrospective; #13 and #14 have actual Eren review comments and approval records, with technical assistance. Final individual contribution claims must retain author/tester/reviewer and limitations; evidence paths alone do not establish unaided work.
 
-Issue #12 stays open pending measured coverage, controlled fault execution, additional full TDD evidence and approved rule-change regression.
+Issue #12 stays open pending controlled fault execution, additional full TDD evidence and approved rule-change regression. Coverage target met.
