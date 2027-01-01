@@ -4,7 +4,7 @@ public record CreateTicketRequest(
     string Title,
     string Description,
     string Category,
-    string Priority = "Normal"
+    string Priority = TicketPriority.Normal
 );
 
 public record Ticket(
@@ -16,5 +16,13 @@ public record Ticket(
     DateTimeOffset CreatedAtUtc,
     string? RequesterId,
     string? AssigneeId = null,
-    string Priority = "Normal"
+    string Priority = TicketPriority.Normal
 );
+
+public static class TicketPriority
+{
+    public const string Normal = "Normal";
+    public const string Urgent = "Urgent";
+
+    public static bool IsValid(string? value) => value is Normal or Urgent;
+}
