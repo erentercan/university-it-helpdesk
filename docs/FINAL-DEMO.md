@@ -43,7 +43,7 @@ To demonstrate denial, stop the local host (Ctrl+C), set `$env:HelpDesk__DemoRol
 Each member should answer in their own words, opening the exact linked commits/tests.
 
 - Eren: Why validate before storage? Why isolate temporary DBs? How did the stakeholder change SR-05? What does the 97.67% scope exclude? What failed in controlled fault injection?
-- Hasan: Why use a combined category/status filter and deterministic order? Which UML files changed for priority? Why is commit-to-close only a cycle-time proxy? What did the fifth-cycle test prove, if completed?
+- Hasan: Why use a combined category/status filter and deterministic order? Which UML files changed for priority? Why is commit-to-close only a cycle-time proxy? What did the fifth-cycle test prove about UTC instants, ID tie-break and preserved ticks? Why are existing mixed-offset rows not rewritten?
 - Berke: Why check expected prior state and supported technician IDs atomically? Why distinguish demo roles from authentication? Which records survived recovery and which did not? Why retain a previous image and separate restore volume?
 
-Do not claim full SRS approval, completed usability timing, production authentication, five cycles or final release until the corresponding evidence is actually available.
+Do not claim full SRS approval, completed usability timing, production authentication, final integration or final release until the corresponding evidence is actually available.
