@@ -68,3 +68,45 @@ After Eren applied the #8 review findings at head f85f20d (commits 4b8b91b and f
 - Team review the models/report, agree workflow policy, and record genuine ongoing improvement discussions (not retroactive fabricated history).
 - Reconcile approved changes from #9 and #4 with UML/SRS and rerender; do not implement or imply unapproved policy.
 - Recheck board state and metrics at final submission. #10 stays open until reviewed and agreed.
+
+## Dated follow-up — 1 January 2027
+
+**Observation: 15:44 UTC (18:44 Türkiye).** Read-only revisit of the same [live board, View 1](https://github.com/users/erentercan/projects/1/views/1), with no filter applied. Current main at this check: [315b5d2](https://github.com/erentercan/university-it-helpdesk/commit/315b5d2e9c413197823ad4a0e80b05a71b94b5bb). The 31 December snapshot above is preserved as the contemporaneous baseline, not overwritten or backdated.
+
+| Column | Displayed count | Displayed limit | Cards |
+| --- | ---: | ---: | --- |
+| Backlog | 0 | — | — |
+| Ready | 4 | — | #9 Eren, #10 Hasan, #11 Berke, #12 Eren |
+| In Progress | 1 | 2 | #4 Berke |
+| Review | 0 | 1 | — |
+| Done | 2 | — | #2 Eren, #3 Hasan |
+
+The board still shows exactly the previous counts and card placement. Both **displayed** WIP limits are satisfied, but the board is stale relative to repository activity: #13 and #14 merged to main, #17 merged to main for #4/#12, and #18 merged into #16. #15 and #16 are open review/integration work while their linked issues are still Ready. The snapshot cannot establish actual concurrent work or historical WIP compliance. Do not treat the displayed spare capacity as assurance of work availability. Reconcile card statuses with teammates and record blocking reasons rather than moving other owners' cards or prematurely closing issues. No board changes were made during this check.
+
+### Updated delivery measurements
+
+Same definitions as the initial snapshot, UTC elapsed calendar time, not person-hours. Fixed observation window: 27 December 00:00 UTC–1 January 15:44 UTC. The verified issue metadata still shows only #2 and #3 closed, so **issue throughput remains 2**, and the mean commit-to-issue-closure proxy remains **56.93 h (n=2)**. Active issue #4 is **117.87 h** old from issue creation and **49.17 h** from first attributable implementation/test commit; #9–#12 are each approximately **25.55 h** old from issue creation. #10 being Ready is a board observation, not proof that work has not occurred.
+
+| PR | Opened UTC | Merged UTC or observation | Interval | Destination / status |
+| --- | --- | --- | ---: | --- |
+| [#8](https://github.com/erentercan/university-it-helpdesk/pull/8) | Dec 31 13:29:08 | Dec 31 15:13:05 | 1.73 h | main |
+| [#13](https://github.com/erentercan/university-it-helpdesk/pull/13) | Dec 31 14:29:51 | Dec 31 17:29:23 | 2.99 h | main |
+| [#14](https://github.com/erentercan/university-it-helpdesk/pull/14) | Dec 31 15:47:33 | Dec 31 18:02:53 | 2.26 h | main |
+| [#17](https://github.com/erentercan/university-it-helpdesk/pull/17) | Jan 1 13:25:24 | Jan 1 14:30:35 | 1.09 h | main |
+| [#18](https://github.com/erentercan/university-it-helpdesk/pull/18) | Jan 1 14:29:27 | Jan 1 15:23:39 | 0.90 h | stacked into PR #16, **not** main |
+| [#15](https://github.com/erentercan/university-it-helpdesk/pull/15) | Jan 1 12:41:39 | open at observation | age 3.04 h | main target, interim evidence |
+| [#16](https://github.com/erentercan/university-it-helpdesk/pull/16) | Jan 1 13:03:50 | open at observation | age 2.67 h | main target, CR-03 candidate |
+
+These intervals are from GitHub PR timestamps. Across the full window, 4 implementation PRs (#5, #6, #7, #17) merged to main, mean open-to-merge **34.30 h (n=4)**. Eight total PRs merged to main if scaffold #1, documentation #8/#13 and DevOps #14 are included (the eight IDs are #1, #5, #6, #7, #8, #13, #14, #17). Since the 31 December observation, four new main merges (#8/#13/#14/#17) averaged **2.02 h (n=4)**; these mixed-scope changes are not directly comparable to the earlier larger implementation PRs. #18 is one separate stacked merge; #15/#16 were open at this observation and neither counts as delivered to main. No claim of improved team productivity is inferred from differing scope.
+
+**Bottleneck and response:** #4 remains open despite #7 and #17 merged, because acceptance and real read/ownership/reopening decisions remain unresolved. #15's audit tracks the fifth grouped TDD cycle, and #16 needs the final review/integration decision. The [dated SR-05 scope proposal](https://github.com/erentercan/university-it-helpdesk/issues/12#issuecomment-8283194851) and [deadline coordination](https://github.com/erentercan/university-it-helpdesk/issues/12#issuecomment-8284608252) show an explicit dependency on scope confirmation, not an executed fifth cycle. Prioritize resolving these dependencies and board reconciliation before pulling further unrelated work. The original entry/exit, WIP and blocked-work policy remains a proposal awaiting team agreement.
+
+### Additional actual asynchronous improvement evidence
+
+| Improvement | Before / discussion | Demonstrated change |
+| --- | --- | --- |
+| Verify current-state and pre-merge review discipline | The earlier #7 retrospective review identified a review-after-merge weakness (see above). #17's Red test demonstrated an invalid stored assignee could advance state (24 pass, 3 fail). | [Eren's attributable assisted technical review/approval at 14:29:54 UTC](https://github.com/erentercan/university-it-helpdesk/pull/17#pullrequestreview-6583953511) preceded the 14:30:35 merge. [Refactor CI](https://github.com/erentercan/university-it-helpdesk/actions/runs/53145081747) passed 27/27 with recovery/package; [post-merge main CI](https://github.com/erentercan/university-it-helpdesk/actions/runs/53152121780) passed 27/27 and rollback. The guarded update uses the allowed technician IDs. This records a concrete improved gate on #17, not blanket compliance or unaided human inspection. |
+| Coordinate requirement changes with models and the integrated candidate | [Eren's CR-03 issue #10 request](https://github.com/erentercan/university-it-helpdesk/issues/10#issuecomment-8281825698) identified model drift and specified unchanged pending CR-02 scope. | [#18](https://github.com/erentercan/university-it-helpdesk/pull/18) updated three source/SVG pairs and the model guide; five rendered diagrams visually inspected, 27/27 independent Release tests. [Eren's assisted review/approval at 15:20:58 UTC](https://github.com/erentercan/university-it-helpdesk/pull/18#pullrequestreview-6584213644) preceded the 15:23:39 stacked merge. [Combined #16 CI](https://github.com/erentercan/university-it-helpdesk/actions/runs/53158306401) on synthetic merge 95c207b (d14ce98 into 315b5d2) passed 30/30, recovery/package. [Hasan's technical review](https://github.com/erentercan/university-it-helpdesk/pull/16#pullrequestreview-6584269224) independently reproduced 27/27 and 30/30 plus isolated legacy migration, real form/antiforgery, list ordering and persistence checks. #16 remains open; CR-01/02 and stakeholder follow-up are not accepted. |
+| Make evidence status and baseline scope explicit | [Berke's #15 technical review](https://github.com/erentercan/university-it-helpdesk/pull/15#pullrequestreview-6583588567) found stale status and separated measured baseline coverage from the candidate. | [Eren's response](https://github.com/erentercan/university-it-helpdesk/pull/15#issuecomment-8283261117) updated the audit/index/description, then [Berke's interim approval at 15:43:12 UTC](https://github.com/erentercan/university-it-helpdesk/pull/15#pullrequestreview-6584319433) verified four grouped cycles and the baseline coverage/fault record. #15 still awaits integration and #12's fifth cycle remains open. |
+
+These are actual issue/PR discussions and technical improvements, not fabricated meetings or a demonstrated recurring retrospective cadence. Final team agreement, genuine regular improvement discussions, independent human requirements review and stakeholder acceptance are still separate obligations. The team should reconcile cards and revisit the snapshot at delivery rather than label all issues Done on the basis of code tests alone.

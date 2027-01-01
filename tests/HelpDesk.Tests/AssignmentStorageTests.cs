@@ -8,6 +8,28 @@ namespace HelpDesk.Tests;
 
 public sealed class AssignmentStorageTests
 {
+    [Theory]
+    [InlineData("", "Open", "In Progress")]
+    [InlineData("  ", "In Progress", "Resolved")]
+    [InlineData("tech-03", "Resolved", "Closed")]
+    public void InvalidStoredAssigneeCannotAdvance(string assignee, string status, string target)
+    {
+        using var db = new TemporaryTicketDatabase();
+        var repository = new TicketRepository(db.DatabasePath);
+        var id = Guid.NewGuid();
+        // Seed inconsistent data directly. Normal assignment already rejects these IDs.
+        repository.Add(new Ticket(id, "Printer", "Offline", "Hardware", status,
+            DateTimeOffset.UtcNow, null, assignee));
+
+        var result = new TicketWorkflow(repository).Move(id, "Technician", target);
+
+        Assert.Equal(HttpStatusCode.Conflict, result);
+        var saved = new TicketRepository(db.DatabasePath).FindById(id);
+        Assert.NotNull(saved);
+        Assert.Equal(status, saved.Status);
+        Assert.Equal(assignee, saved.AssigneeId);
+    }
+
     [Fact]
     public async Task ExistingTicketSurvivesUpgradeAndOnlyOneConcurrentStartWins()
     {
