@@ -47,7 +47,7 @@ public sealed class CreateTicketModel : PageModel
             ModelState.AddModelError("Input.Category", "Please choose a valid category.");
         }
 
-        if (Input.Priority is not ("Normal" or "Urgent"))
+        if (!TicketPriority.IsValid(Input.Priority))
         {
             ModelState.AddModelError("Input.Priority", "Please choose Normal or Urgent.");
         }
@@ -80,5 +80,5 @@ public sealed class TicketFormInput
     public string Title { get; set; } = "";
     public string Description { get; set; } = "";
     public string Category { get; set; } = "";
-    public string Priority { get; set; } = "Normal";
+    public string Priority { get; set; } = TicketPriority.Normal;
 }
