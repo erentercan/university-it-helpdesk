@@ -6,7 +6,7 @@ Updated: 1 January 2027. Source baseline for the verified integrated prototype: 
 | --- | --- | --- |
 | Repository and Git history | [GitHub repository](https://github.com/erentercan/university-it-helpdesk) | Public; synthetic data only |
 | Kanban | [Project board](https://github.com/users/erentercan/projects/1/views/1) | [Observed board, metrics and limits](KANBAN-FLOW.md); team policy confirmation pending |
-| Requirements | [SRS v0.2](SRS.md), [validation register](REQUIREMENTS-VALIDATION.md), #2–#4 | Draft; direct stakeholder and independent review pending |
+| Requirements | [SRS v0.2](SRS.md), [validation register](REQUIREMENTS-VALIDATION.md), #2–#4 | Draft; [reported external stakeholder session](https://github.com/erentercan/university-it-helpdesk/issues/9#issuecomment-8281539744); independent human review pending |
 | UML | [Five model sources](UML-MODELS.md) | [Rendered and technically checked](UML-MODELS.md); team/client review pending |
 | Creation / review | [PR #5](https://github.com/erentercan/university-it-helpdesk/pull/5) | Merged; delegated review disclosure preserved |
 | List/dashboard | [PR #6](https://github.com/erentercan/university-it-helpdesk/pull/6) | Merged; review and CI history |
@@ -16,8 +16,8 @@ Updated: 1 January 2027. Source baseline for the verified integrated prototype: 
 | Independent local verification | [Windows result](../evidence/tests/main-windows-2026-12-31.md) | Eren's actual output, 24/24 |
 | Manual acceptance | [Integration verification](INTEGRATION-VERIFICATION.md), [manual evidence](../evidence/tests/manual-acceptance-2026-12-31.md) | Guided core workflow passed; not independent client acceptance |
 | Setup and operation | [DEVELOPMENT.md](DEVELOPMENT.md), [REQ-02-03.md](REQ-02-03.md) | [Docker setup](DEPLOYMENT.md); [independent Windows setup](https://github.com/erentercan/university-it-helpdesk/pull/14#issuecomment-8281098226), [supplemental evidence](https://github.com/erentercan/university-it-helpdesk/pull/14#issuecomment-8281124203), controlled CI rollback; #11 owner acceptance pending |
-| Change requests, stakeholder feedback | [Validation/change register](REQUIREMENTS-VALIDATION.md) | No fabricated decisions; two genuine changes required |
-| Defects, improvements and contributions | GitHub issue/PR history | [Test and defect audit](TESTING-EVIDENCE.md); measured coverage, controlled fault and additional TDD evidence pending; [actual improvements](KANBAN-FLOW.md) |
+| Change requests, stakeholder feedback | [Validation/change register](REQUIREMENTS-VALIDATION.md) | [Three reported change requests and priority design](https://github.com/erentercan/university-it-helpdesk/pull/16); implementation/approval evidence pending |
+| Defects, improvements and contributions | GitHub issue/PR history | [Test and defect audit](TESTING-EVIDENCE.md); [97.67% core line coverage](../evidence/tests/coverage-windows-2027-01-01.md), [fault detected and regression restored](../evidence/tests/fault-injection-windows-2027-01-01.md); additional TDD evidence pending; [actual improvements](KANBAN-FLOW.md) |
 | Final release, report and presentation | [Delivery checklist](DELIVERY-CHECKLIST.md) | Pending |
 
 Update this index when evidence is produced, including exact release tag/revision, test runs, stakeholder decisions, defect records and process improvements. Ensure instructor access; do not treat a screenshot as a replacement for traceable history. Draft prepared with ChatGPT assistance.
