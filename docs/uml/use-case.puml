@@ -4,7 +4,7 @@ actor Requester
 actor "IT Technician" as Tech
 actor "IT Manager" as Manager
 rectangle "University IT Help Desk System" {
-  usecase "Submit categorized ticket" as UC1
+  usecase "Submit categorized ticket\nwith Normal/Urgent priority" as UC1
   usecase "View saved ticket" as UC2
   usecase "List / filter tickets" as UC3
   usecase "Assign technician" as UC4
@@ -22,6 +22,10 @@ Manager -- UC3
 Manager -- UC4
 Manager -- UC5
 Manager -- UC6
+note bottom of UC3
+  Urgent first; newest first within priority.
+  Category and status filters remain unchanged.
+end note
 note bottom of UC5
   Staff operations are API-only.
   Current server demo role is process-wide.

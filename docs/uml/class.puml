@@ -9,6 +9,7 @@ class Ticket {
   +CreatedAtUtc : DateTimeOffset
   +RequesterId : string [0..1]
   +AssigneeId : string [0..1]
+  +Priority : string = Normal
 }
 class TicketRepository {
   +TicketRepository(databasePath : string)
@@ -33,6 +34,7 @@ class TicketFormInput {
   +Title : string
   +Description : string
   +Category : string
+  +Priority : string = Normal
 }
 class TicketsModel
 class DashboardModel
@@ -40,6 +42,12 @@ class CreateTicketRequest {
   +Title : string
   +Description : string
   +Category : string
+  +Priority : string = Normal
+}
+class TicketPriority <<static>> {
+  {static} +Normal : string = "Normal"
+  {static} +Urgent : string = "Urgent"
+  {static} +IsValid(value : string?) : bool
 }
 class WorkflowChange {
   +Value : string [0..1]
@@ -48,6 +56,7 @@ class "Minimal API endpoints" as Api <<boundary>>
 class "SQLite / Tickets" as DB <<database>>
 CreateTicketModel --> "1" TicketRepository
 CreateTicketModel --> TicketFormInput : binds
+CreateTicketModel ..> TicketPriority : validates
 TicketsModel --> "1" TicketRepository
 DashboardModel --> "1" TicketRepository
 TicketWorkflow --> "1" TicketRepository
@@ -56,9 +65,16 @@ TicketRepository --> DB : parameterized SQL
 Api ..> TicketRepository : create / read
 Api ..> TicketWorkflow : staff writes
 Api ..> CreateTicketRequest
+Api ..> TicketPriority : validates
 Api ..> WorkflowChange
 note right of Ticket
   Requester and assignee are nullable references,
   not implemented authenticated user entities.
+  Priority is Normal or Urgent.
+end note
+note bottom of TicketRepository
+  Priority stored in SQLite; existing rows default Normal.
+  List: Urgent first, then newest first and ID tie-break.
+  Category/status filters remain unchanged.
 end note
 @enduml
