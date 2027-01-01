@@ -11,7 +11,7 @@ Status snapshot: 1 January 2027. Verified merged application revision [main fc6d
 | Coverage and fault | Baseline 97.67% and independently measured combined candidate 97.46% seven-file core lines; isolated fault detected, restored 24/24, clean worktree removed | Eren |
 | DevOps | Private Docker, versioned artifacts, recovery and second-student Windows setup verified; exact fc6d9927 [TRX](https://github.com/erentercan/university-it-helpdesk/actions/runs/53167484289/artifacts/18412267520), [recovery](https://github.com/erentercan/university-it-helpdesk/actions/runs/53167484289/artifacts/18413131240), [image](https://github.com/erentercan/university-it-helpdesk/actions/runs/53167484289/artifacts/18413166127) | Berke |
 | Kanban | Dated snapshots and improvements merged #19; board reconciliation and team policy/cadence remain incomplete | Hasan / All |
-| NFR | Three technical measures passed both local candidate and exact-main [NFR run](https://github.com/erentercan/university-it-helpdesk/actions/runs/53167484326): main p95 10.715/1.041ms, routes 100/100 within 500ms, restart 20/20, forbidden unchanged 12/12; NFR-04 usability and agreed student-PC latency validation pending | Eren / All |
+| NFR | Three technical measures passed both local candidate and exact-main [NFR run](https://github.com/erentercan/university-it-helpdesk/actions/runs/53167484326): main p95 10.715/1.041ms, routes 100/100 within 500ms, restart 20/20, forbidden unchanged 12/12; [NFR-04 reported timings](../evidence/tests/nfr-04-usability-2027-01-01.md) 3/3 within 180 s; exact protocol setup and independent observation unverified; agreed student-PC latency validation pending | Eren / All |
 | Stakeholder | Reported external simulated stakeholder session, three requests recorded; CR-03 merged on main; read privacy/reopen/deadline policy and independent human review unresolved | Eren / All |
 | Final report/demo | [Final report](FINAL-REPORT.md), [demo runbook](FINAL-DEMO.md); updated with verified application revision and matching evidence; documentation review/submission/access/release decision pending | All |
 
@@ -19,7 +19,7 @@ Status snapshot: 1 January 2027. Verified merged application revision [main fc6d
 
 1. #16, #21 and #20 have merged; #21 and #20 current-head assisted approvals are recorded. [Integrated main CI](https://github.com/erentercan/university-it-helpdesk/actions/runs/53167484289) passed 33/33 plus recovery/package; [main NFR](https://github.com/erentercan/university-it-helpdesk/actions/runs/53167484326) passed the three technical checks.
 2. The report pins application revision fc6d9927, matching public CI artifacts and exact-tree independent coverage. After merging the documentation-only refresh, verify its new CI and preserve application provenance.
-3. Review this evidence index/report and retain actual dates, AI assistance, unresolved client decisions and NFR-04. Do not backdate or invent reviews.
+3. Review this evidence index/report and retain actual dates, AI assistance, unresolved client decisions and the separately reported NFR-04 observations. Do not backdate or invent reviews.
 4. Pin the reviewed source revision, verify instructor access, submit report, presentation and repository link. Retain actual AI-use disclosure and pre-merge review exception for #7.
 
 See [evidence index](EVIDENCE-INDEX.md). Synthetic data only; no public exposure or production authentication claim.
