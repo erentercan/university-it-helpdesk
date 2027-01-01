@@ -1,0 +1,37 @@
+name: NFR evidence
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ops/measure_nfr.py'
+      - '.github/workflows/nfr.yml'
+      - 'src/**'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build local Release application
+        run: dotnet build src/HelpDesk.Web/HelpDesk.Web.csproj --configuration Release
+      - name: Measure synthetic workload and restart/denial checks
+        run: |
+          set -o pipefail
+          python3 -u ops/measure_nfr.py | tee nfr-result.txt
+      - name: Preserve measurement
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfr-measurement
+          path: nfr-result.txt
+          if-no-files-found: warn
