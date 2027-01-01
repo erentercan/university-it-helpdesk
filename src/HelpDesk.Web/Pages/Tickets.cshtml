@@ -20,6 +20,7 @@
         caption { text-align: left; margin-bottom: .5rem; }
         th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #ccd3db; }
         td:first-child { font-size: .82rem; overflow-wrap: anywhere; }
+        .priority-urgent { color: #991b1b; background: #fee2e2; padding: .2rem .4rem; border-radius: 4px; font-weight: bold; }
         .notice { padding: 1rem; background: #f2f5f8; border-radius: 6px; }
     </style>
 </head>
@@ -28,7 +29,7 @@
         <a href="/">Home</a> · <a href="/CreateTicket">Create ticket</a> · <a href="/Dashboard">Dashboard</a>
     </nav>
     <h1>Support Tickets</h1>
-    <p>View saved support requests. The newest tickets appear first.</p>
+    <p>View saved support requests. Urgent tickets appear first; within each priority, newest tickets appear first.</p>
     <form method="get" class="filters">
         <div>
             <label for="category">Category</label>
@@ -68,6 +69,7 @@
                         <th scope="col">Title</th>
                         <th scope="col">Category</th>
                         <th scope="col">Status</th>
+                        <th scope="col">Priority</th>
                         <th scope="col">Created (UTC)</th>
                     </tr>
                 </thead>
@@ -79,6 +81,16 @@
                             <td>@ticket.Title</td>
                             <td>@ticket.Category</td>
                             <td>@ticket.Status</td>
+                            <td>
+                                @if (ticket.Priority == "Urgent")
+                                {
+                                    <span class="priority-urgent">Urgent</span>
+                                }
+                                else
+                                {
+                                    <span>Normal</span>
+                                }
+                            </td>
                             <td><time datetime="@ticket.CreatedAtUtc.ToUniversalTime().ToString("O")">@ticket.CreatedAtUtc.ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'")</time></td>
                         </tr>
                     }

@@ -36,6 +36,7 @@
             <p>Your ticket ID: <code>@Model.CreatedTicket.Id</code></p>
             <p>Title: @Model.CreatedTicket.Title</p>
             <p>Status: @Model.CreatedTicket.Status</p>
+            <p>Priority: @Model.CreatedTicket.Priority</p>
         </div>
     }
 
@@ -59,6 +60,13 @@
             <option value="Account">Account</option>
         </select>
         <span asp-validation-for="Input.Category"></span>
+
+        <label asp-for="Input.Priority">Priority</label>
+        <select asp-for="Input.Priority" required>
+            <option value="Normal">Normal</option>
+            <option value="Urgent">Urgent</option>
+        </select>
+        <span asp-validation-for="Input.Priority"></span>
 
         <button type="submit">Submit ticket</button>
     </form>

@@ -47,6 +47,11 @@ public sealed class CreateTicketModel : PageModel
             ModelState.AddModelError("Input.Category", "Please choose a valid category.");
         }
 
+        if (!TicketPriority.IsValid(Input.Priority))
+        {
+            ModelState.AddModelError("Input.Priority", "Please choose Normal or Urgent.");
+        }
+
         if (!ModelState.IsValid)
         {
             return Page();
@@ -59,7 +64,8 @@ public sealed class CreateTicketModel : PageModel
             Input.Category,
             "Open",
             DateTimeOffset.UtcNow,
-            null
+            null,
+            Priority: Input.Priority
         );
 
         _tickets.Add(ticket);
@@ -74,4 +80,5 @@ public sealed class TicketFormInput
     public string Title { get; set; } = "";
     public string Description { get; set; } = "";
     public string Category { get; set; } = "";
+    public string Priority { get; set; } = TicketPriority.Normal;
 }

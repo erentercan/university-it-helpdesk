@@ -56,6 +56,11 @@ app.MapPost("/tickets", (CreateTicketRequest request, TicketRepository tickets) 
         return Results.BadRequest(new { error = "Category must be Network, Hardware, Software, or Account." });
     }
 
+    if (!TicketPriority.IsValid(request.Priority))
+    {
+        return Results.BadRequest(new { error = "Priority must be Normal or Urgent." });
+    }
+
     var ticket = new Ticket(
         Guid.NewGuid(),
         request.Title.Trim(),
@@ -63,7 +68,8 @@ app.MapPost("/tickets", (CreateTicketRequest request, TicketRepository tickets) 
         request.Category,
         "Open",
         DateTimeOffset.UtcNow,
-        null // Requester identity will be introduced with role handling.
+        null, // Requester identity will be introduced with role handling.
+        Priority: request.Priority
     );
 
     tickets.Add(ticket);
