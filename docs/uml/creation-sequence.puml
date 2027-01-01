@@ -2,15 +2,19 @@
 actor Requester
 participant Browser
 participant CreateTicketModel as Page
+participant TicketPriority as Priority
 participant TicketRepository as Repo
 database SQLite
-Requester -> Browser : Enter title, description, category
+Requester -> Browser : Enter title, description, category;
+Requester -> Browser : Choose Normal or Urgent (default Normal)
 Browser -> Page : POST /CreateTicket (form + antiforgery)
-Page -> Page : Validate and trim input
-alt valid input
-  Page -> Page : Create GUID, UTC timestamp, Open ticket
+Page -> Page : Validate title, description, category
+Page -> Priority : IsValid(Input.Priority)
+Priority --> Page : true / false
+alt ModelState.IsValid
+  Page -> Page : Trim title and description; create GUID,\nUTC timestamp, Open ticket with priority
   Page -> Repo : Add(ticket)
-  Repo -> SQLite : INSERT with parameters
+  Repo -> SQLite : INSERT with parameters including Priority
   SQLite --> Repo : Insert succeeds
   Repo --> Page : Return
   Page --> Browser : 302 redirect with createdId
@@ -19,10 +23,10 @@ alt valid input
   Repo -> SQLite : SELECT by ID
   SQLite --> Repo : Stored row
   Repo --> Page : Ticket
-  Page --> Browser : 200 confirmation with ID/status
+  Page --> Browser : 200 confirmation with ID/status/priority
   Browser --> Requester : Success message
 else invalid input
-  Page --> Browser : Redisplay validation errors
+  Page --> Browser : Redisplay validation errors (no insert)
   Browser --> Requester : Correct form input
 end
 @enduml
