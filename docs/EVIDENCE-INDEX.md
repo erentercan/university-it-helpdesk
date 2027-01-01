@@ -11,7 +11,7 @@ Updated: 1 January 2027. Source baseline for the verified integrated prototype: 
 | Creation / review | [PR #5](https://github.com/erentercan/university-it-helpdesk/pull/5) | Merged; delegated review disclosure preserved |
 | List/dashboard | [PR #6](https://github.com/erentercan/university-it-helpdesk/pull/6) | Merged; review and CI history |
 | Workflow | [PR #7](https://github.com/erentercan/university-it-helpdesk/pull/7), [rule table](REQ-02-03.md) | Merged; retrospective review, no pre-merge approval |
-| TDD | [evidence/TDD](../evidence/TDD/), PR #5–#7 | [Testing audit](TESTING-EVIDENCE.md): 2 complete grouped cycles, 4 Red–Green pairs, later shared refactor; additional complete cycles pending |
+| TDD | [evidence/TDD](../evidence/TDD/), PR #5–#7 | [Testing audit](TESTING-EVIDENCE.md): 3 complete grouped cycles (including CR-03 candidate PR #16), 4 Red–Green pairs, later shared refactor; two additional complete cycles pending |
 | CI | [.github/workflows/ci.yml](../.github/workflows/ci.yml), [main run 53013413010](https://github.com/erentercan/university-it-helpdesk/actions/runs/53013413010) | 24 passed, 0 failed; private delivery/recovery and versioned artifact verified |
 | Independent local verification | [Windows result](../evidence/tests/main-windows-2026-12-31.md) | Eren's actual output, 24/24 |
 | Manual acceptance | [Integration verification](INTEGRATION-VERIFICATION.md), [manual evidence](../evidence/tests/manual-acceptance-2026-12-31.md) | Guided core workflow passed; not independent client acceptance |
