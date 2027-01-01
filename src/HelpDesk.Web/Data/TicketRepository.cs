@@ -72,7 +72,7 @@ public sealed partial class TicketRepository
         command.Parameters.AddWithValue("$category", ticket.Category);
         command.Parameters.AddWithValue("$status", ticket.Status);
         command.Parameters.AddWithValue(
-            "$created", ticket.CreatedAtUtc.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture));
+            "$created", SerializeCreatedAtUtc(ticket.CreatedAtUtc));
         command.Parameters.AddWithValue(
             "$requester", (object?)ticket.RequesterId ?? DBNull.Value);
 
@@ -144,13 +144,19 @@ public sealed partial class TicketRepository
         reader.GetString(2),
         reader.GetString(3),
         reader.GetString(4),
-        DateTimeOffset.Parse(
-            reader.GetString(5),
-            CultureInfo.InvariantCulture,
-            DateTimeStyles.RoundtripKind),
+        ParseStoredCreatedAt(reader.GetString(5)),
         reader.IsDBNull(6) ? null : reader.GetString(6),
         reader.IsDBNull(7) ? null : reader.GetString(7),
         reader.GetString(8));
+
+    // Canonical new writes have one UTC offset and full round-trip precision,
+    // so SQLite's existing lexical timestamp order matches chronological order.
+    private static string SerializeCreatedAtUtc(DateTimeOffset timestamp) =>
+        timestamp.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture);
+
+    // Preserve round-trip reading of legacy values; normalization is on new writes only.
+    private static DateTimeOffset ParseStoredCreatedAt(string timestamp) =>
+        DateTimeOffset.Parse(timestamp, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
 
     private SqliteConnection OpenConnection()
     {
