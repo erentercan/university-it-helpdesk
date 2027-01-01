@@ -1,27 +1,25 @@
 # Semester project delivery checklist
 
-Status snapshot: 2026-12-31. The following is a proposed work plan, not a claim that the entire semester project is finished. Confirm against the instructor's assignment and stakeholder feedback.
+Status snapshot: 1 January 2027. Evidence and incomplete acceptance are recorded separately; this is not a claim that all course criteria are met.
 
-| Work package | Status | Proposed coordination |
+| Work package | Status | Owner |
 | --- | --- | --- |
-| Core ticket creation, list/dashboard, workflow APIs | Merged (#5, #6, #7); 24/24 post-merge CI tests | All |
-| Manual integrated acceptance evidence | Guided Windows session recorded; core scenarios passed; status-filtered list per transition not manually inspected | Eren + another student |
-| Requirements/SRS | [SRS v0.2 draft](SRS.md): 6 user requirements, 12 functional system requirements, 4 measurable NFR targets, two form specifications, decision table, three scenarios; team/client validation pending | Eren |
-| UML | [Five UML model sources drafted](UML-MODELS.md); [rendered and technically inspected](UML-MODELS.md), team review before final export | Hasan |
-| TDD/evidence audit | Existing genuine Red/Green and some Refactor records; map at least five complete representative cycles, at least one per member; do not fabricate missing history | All |
-| DevOps delivery | CI build/test verified; Docker packaging, independent setup, deployment and rollback/recovery demonstration pending | Berke |
-| Kanban/process | [Observed board, measured flow and two verified improvements](KANBAN-FLOW.md); team policy/continued discussions and final refresh pending | Hasan + all |
-| Client/stakeholder work | [Validation register](REQUIREMENTS-VALIDATION.md) prepared; direct stakeholder interaction, actual weekly/independent feedback and two genuine requirement changes (one implemented rule) pending | All |
-| Final report and presentation | Pending; all deliverables in English; include evidence links and actual AI assistance disclosure | All |
+| Core application | Merged creation, list/dashboard, assignment/status and invalid-assignee correction; #16 priority and #21 timestamp candidate not yet merged | All |
+| Integration | #16/#17 combined CI 30/30; final integrated run required after #21 | All |
+| SRS and UML | SRS and priority model revision on #16; #18 stacked merge; full stakeholder validation pending | Eren / Hasan |
+| TDD | Five complete grouped cycles evidenced; #21 local Red/Green/Refactor recorded and reviewed; final merge/CI pending | All |
+| Coverage and fault | Baseline 97.67% seven-file core lines; isolated fault detected, restored 24/24, clean worktree removed | Eren |
+| DevOps | Private Docker, versioned artifacts, recovery exercise and second-student Windows setup verified; final artifact must match submitted revision | Berke |
+| Kanban | Dated snapshots and improvements merged #19; board reconciliation and team policy/cadence remain incomplete | Hasan / All |
+| NFR | Three technical measures executed on hosted runner (#20); usability and agreed student-PC performance validation pending | Eren / All |
+| Stakeholder | Reported external simulated stakeholder session, three requests recorded; CR-03 candidate implemented; read privacy/reopen/deadline policy and independent human review unresolved | Eren / All |
+| Final report/demo | [Final report](FINAL-REPORT.md), [demo runbook](FINAL-DEMO.md); update with exact revision/tag and final results | All |
 
-See the [evidence index](EVIDENCE-INDEX.md) for source links and limitations.
+## Final integration gate
 
-## Immediate gates
+1. Obtain actual peer review decisions for #16 and #20, merge verified candidates. Retarget #21 after #16 and verify combined CI before merging.
+2. Check main CI and NFR measurement, record exact SHA and artifact. Repeat coverage if reporting final-release coverage rather than baseline measurement.
+3. Update report, evidence index and release notes with actual outcomes and limitations; do not backdate, invent reviews or treat unresolved client decisions as accepted.
+4. Pin the reviewed source revision, verify instructor access, submit report, presentation and repository link. Retain actual AI-use disclosure and pre-merge review exception for #7.
 
-1. Eren inspected three workflow files with technical assistance and recorded a retrospective review on #7. Do not claim pre-merge review. Confirm the independent review record for #5 and retain actual chronology.
-2. Team/client role-player validates staff closing, reassignment and ownership rules and read visibility/dashboard policy; record decisions on #4 and #3. Agree whether browser workflow controls are required for the MVP (currently API-only).
-3. Review the actual manual results in [INTEGRATION-VERIFICATION.md](INTEGRATION-VERIFICATION.md), complete any outstanding list checks if required, and obtain stakeholder validation before closing #4.
-4. Complete documentation, remaining test evidence and Docker delivery through short-lived branches and peer-reviewed PRs. Preserve genuine failures, changes and feedback.
-5. Review the instructor's exact rubric and submit only claims supported by actual evidence. No real student data or credentials.
-
-Proposed owners are coordination suggestions and require team agreement. This draft was prepared with ChatGPT assistance; implementation and verification assistance should be documented accurately in the final report.
+See [evidence index](EVIDENCE-INDEX.md). Synthetic data only; no public exposure or production authentication claim.
