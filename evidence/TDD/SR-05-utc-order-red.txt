@@ -1,0 +1,43 @@
+Stage: RED, before production changes
+UTC observation: 2027-01-01T15:59:47Z
+Local test commit: 0c5550550467a977c45e7f1574595cb31050bbd8
+Tested Git tree: 36aa4fa20324b50b33df944ec8d77ce5395204a4
+Base: d14ce98f84a363e6ac7c6fb822211afc9bfa6a59
+SDK: 10.0.103 (Linux)
+Command: dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj --configuration Release --no-restore --verbosity minimal
+Exit code: 1
+Absolute scratch paths replaced by [repo]; no test result altered.
+
+  HelpDesk.Web -> [repo]/src/HelpDesk.Web/bin/Release/net10.0/HelpDesk.Web.dll
+  HelpDesk.Tests -> [repo]/tests/HelpDesk.Tests/bin/Release/net10.0/HelpDesk.Tests.dll
+Test run for [repo]/tests/HelpDesk.Tests/bin/Release/net10.0/HelpDesk.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:03.47]     HelpDesk.Tests.TicketTimestampOrderingTests.TicketList_OrdersByUtcInstantWithinPriorityAndRetainsFilters [FAIL]
+  Failed HelpDesk.Tests.TicketTimestampOrderingTests.TicketList_OrdersByUtcInstantWithinPriorityAndRetainsFilters [2 s]
+  Error Message:
+   Within one priority, the later UTC instant must be listed first.
+  Stack Trace:
+     at HelpDesk.Tests.TicketTimestampOrderingTests.TicketList_OrdersByUtcInstantWithinPriorityAndRetainsFilters() in [repo]/tests/HelpDesk.Tests/TicketTimestampOrderingTests.cs:line 43
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:03.86]     HelpDesk.Tests.TicketTimestampOrderingTests.TicketList_UsesIdTieBreakForEqualInstantsWithDifferentOffsets [FAIL]
+[xUnit.net 00:00:04.00]     HelpDesk.Tests.TicketTimestampOrderingTests.NewWrite_PersistsCanonicalUtcWithoutLosingSubMillisecondPrecision [FAIL]
+  Failed HelpDesk.Tests.TicketTimestampOrderingTests.TicketList_UsesIdTieBreakForEqualInstantsWithDifferentOffsets [424 ms]
+  Error Message:
+   Equal UTC timestamps must retain descending ID tie-break.
+  Stack Trace:
+     at HelpDesk.Tests.TicketTimestampOrderingTests.TicketList_UsesIdTieBreakForEqualInstantsWithDifferentOffsets() in [repo]/tests/HelpDesk.Tests/TicketTimestampOrderingTests.cs:line 69
+--- End of stack trace from previous location ---
+  Failed HelpDesk.Tests.TicketTimestampOrderingTests.NewWrite_PersistsCanonicalUtcWithoutLosingSubMillisecondPrecision [139 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 00:00:00
+Actual:   03:00:00
+  Stack Trace:
+     at HelpDesk.Tests.TicketTimestampOrderingTests.NewWrite_PersistsCanonicalUtcWithoutLosingSubMillisecondPrecision() in [repo]/tests/HelpDesk.Tests/TicketTimestampOrderingTests.cs:line 84
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     3, Passed:    27, Skipped:     0, Total:    30, Duration: 5 s - HelpDesk.Tests.dll (net10.0)

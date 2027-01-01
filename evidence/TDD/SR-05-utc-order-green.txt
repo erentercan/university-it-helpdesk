@@ -1,0 +1,18 @@
+Stage: GREEN, minimal production change
+UTC observation: 2027-01-01T16:00:34Z
+Local production commit: 8c6e1e897a7d4764617165215b6d7f23e6d5a839
+Tested Git tree: a009d6f504c49bdb0ed0b3bd0d6d1ec51708d8e5
+SDK: 10.0.103 (Linux)
+Command: dotnet test tests/HelpDesk.Tests/HelpDesk.Tests.csproj --configuration Release --no-restore --verbosity minimal
+Exit code: 0
+Absolute scratch paths replaced by [repo]; no test result altered.
+
+  HelpDesk.Web -> [repo]/src/HelpDesk.Web/bin/Release/net10.0/HelpDesk.Web.dll
+  HelpDesk.Tests -> [repo]/tests/HelpDesk.Tests/bin/Release/net10.0/HelpDesk.Tests.dll
+Test run for [repo]/tests/HelpDesk.Tests/bin/Release/net10.0/HelpDesk.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 3 s - HelpDesk.Tests.dll (net10.0)
